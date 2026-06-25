@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f15">
+<title>My Workout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0a0c;
+    --bg-soft:#1a1115;
+    --panel:#1f1519;
+    --panel-2:#281b22;
+    --ink:#fdf6f2;
+    --muted:#9a8a90;
+    --accent:#e85d8a;
+    --accent-soft:#f4a8c3;
+    --accent-deep:#c93f6e;
+    --line:#2e2229;
+    --green:#7ec99f;
+    --gold:#e8c285;
+    --muscle:#e85d8a;
+    --muscle-glow:#ff7ba3;
+    --body-fill:#3a2832;
+    --body-stroke:#4a3340;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{padding:0 0 100px;overflow-x:hidden;min-height:100vh}
+
+  /* HEADER */
+  .top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,10,12,.85);backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+    padding:14px 16px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .top-title{
+    font-family:'Fraunces',serif;font-size:22px;font-weight:600;
+    letter-spacing:-.01em;font-style:italic;
+  }
+  .top-title .accent{color:var(--accent)}
+  .reset-btn{
+    background:transparent;border:1px solid var(--line);
+    color:var(--muted);padding:6px 10px;border-radius:6px;
+    font-size:11px;cursor:pointer;font-family:inherit;
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+  .reset-btn:active{background:var(--panel)}
+
+  /* HOME */
+  .home{padding:20px 16px}
+  .home-hero{
+    background:linear-gradient(135deg,#2a141f 0%,#1a0f15 100%);
+    border:1px solid var(--line);border-radius:24px;
+    padding:32px 24px;margin-bottom:24px;position:relative;overflow:hidden;
+  }
+  .home-hero::before{
+    content:'';position:absolute;top:-40%;right:-20%;width:280px;height:280px;
+    background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
+    opacity:.25;filter:blur(50px);pointer-events:none;
+  }
+  .home-hero::after{
+    content:'';position:absolute;bottom:-30%;left:-10%;width:200px;height:200px;
+    background:radial-gradient(circle,var(--gold) 0%,transparent 70%);
+    opacity:.15;filter:blur(40px);pointer-events:none;
+  }
+  .home-hero .lbl{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;color:var(--accent-soft);font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;
+    position:relative;z-index:1;
+  }
+  .home-hero h1{
+    font-family:'Fraunces',serif;font-size:34px;line-height:1.05;
+    letter-spacing:-.02em;font-weight:600;position:relative;z-index:1;
+  }
+  .home-hero h1 em{color:var(--accent-soft);font-style:italic}
+  .home-hero .sub{
+    color:#d8c6cd;font-size:13px;margin-top:12px;line-height:1.55;
+    position:relative;z-index:1;max-width:90%;
+  }
+
+  .home-section-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);margin:20px 4px 12px;
+  }
+
+  /* QUICK STATS */
+  .quick-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  }
+  .qstat{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:14px 12px;text-align:center;
+  }
+  .qstat .v{font-family:'Fraunces',serif;font-size:26px;color:var(--accent);line-height:1;font-weight:600}
+  .qstat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-top:4px}
+
+  /* DAY CARDS */
+  .day-list{display:flex;flex-direction:column;gap:12px}
+  .day-card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;padding:18px;cursor:pointer;
+    display:flex;align-items:center;gap:16px;
+    transition:transform .15s ease, border-color .15s ease;
+    position:relative;overflow:hidden;
+    text-align:left;width:100%;font-family:inherit;color:inherit;
+  }
+  .day-card:active{transform:scale(.98)}
+  .day-card.work:hover{border-color:var(--accent)}
+  .day-card.rest{opacity:.55;cursor:default}
+  .day-card.done::after{
+    content:'✓';position:absolute;top:14px;right:18px;
+    color:var(--green);font-size:20px;font-weight:bold;
+  }
+  .day-num{
+    flex-shrink:0;width:54px;height:54px;border-radius:16px;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:28px;line-height:1;font-weight:600;
+    box-shadow:0 4px 16px rgba(232,93,138,.3);
+  }
+  .day-card.rest .day-num{background:var(--panel-2);color:var(--muted);box-shadow:none}
+  .day-info{flex:1;min-width:0}
+  .day-info .day-name{
+    font-family:'Fraunces',serif;font-size:18px;line-height:1.1;font-weight:600;
+    margin-bottom:2px;letter-spacing:-.01em;
+  }
+  .day-info .day-desc{font-size:12px;color:var(--muted);line-height:1.4}
+  .day-info .day-meta{
+    display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);
+  }
+  .day-info .day-meta span strong{color:var(--ink);font-weight:600}
+  .day-arrow{color:var(--muted);font-size:22px;flex-shrink:0;font-family:'Fraunces',serif}
+  .day-card.rest .day-arrow{display:none}
+
+  .progress-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .progress-bar{flex:1;height:4px;background:var(--panel-2);border-radius:2px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-soft) 100%);border-radius:2px;transition:width .3s ease}
+  .progress-text{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-weight:700}
+
+  /* DAY SCREEN */
+  .day-screen{display:none}
+  .day-screen.active{display:block}
+
+  .day-hero{
+    background:linear-gradient(180deg,#2a141f 0%,#0f0a0c 100%);
+    padding:24px 16px;border-bottom:1px solid var(--line);
+  }
+  .day-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;color:var(--accent);font-weight:700;
+    letter-spacing:.15em;margin-bottom:6px;
+  }
+  .day-title{
+    font-family:'Fraunces',serif;font-size:30px;line-height:1.05;
+    letter-spacing:-.02em;margin-bottom:6px;font-weight:600;
+  }
+  .day-title em{color:var(--accent-soft);font-style:italic}
+  .day-focus{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.5}
+  .day-stats{display:flex;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+  .day-stat{flex:1}
+  .day-stat .v{font-family:'Fraunces',serif;font-size:22px;color:var(--accent);line-height:1;font-weight:600}
+  .day-stat .l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-top:2px}
+
+  .day-progress{
+    background:var(--panel);padding:14px 16px;
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:12px;
+  }
+  .day-progress-text{font-size:12px;color:var(--muted);white-space:nowrap}
+  .day-progress-text strong{color:var(--ink);font-family:'JetBrains Mono',monospace}
+
+  /* EXERCISE */
+  .exercises{padding:16px 12px}
+  .exercise{
+    background:var(--panel);margin-bottom:14px;
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    transition:opacity .2s ease;
+  }
+  .exercise.completed{opacity:.55}
+  .exercise.completed .ex-name{text-decoration:line-through;text-decoration-color:var(--muted)}
+
+  .ex-num{
+    position:absolute;top:12px;left:12px;
+    background:rgba(0,0,0,.65);backdrop-filter:blur(8px);
+    color:var(--ink);font-family:'Fraunces',serif;font-size:18px;font-weight:600;
+    width:36px;height:36px;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);
+    z-index:2;
+  }
+  .ex-check{
+    position:absolute;top:12px;right:12px;z-index:2;
+    width:38px;height:38px;border-radius:50%;
+    background:rgba(0,0,0,.65);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.2);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:20px;color:var(--ink);
+    transition:all .15s ease;
+  }
+  .ex-check.checked{
+    background:linear-gradient(135deg,var(--green) 0%,#5fb88a 100%);
+    border-color:var(--green);color:#0f2519;
+  }
+  .ex-check:active{transform:scale(.92)}
+
+  .ex-illustration{
+    width:100%;aspect-ratio:16/11;
+    background:linear-gradient(180deg,#2a141f 0%,#1a0f15 100%);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;padding:0;
+    overflow:hidden;
+  }
+  .ex-illustration svg{width:100%;height:100%}
+  .anatomy-label{
+    position:absolute;bottom:8px;left:12px;right:12px;
+    font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent-soft);
+    text-transform:uppercase;letter-spacing:.1em;font-weight:700;
+    background:rgba(0,0,0,.5);padding:6px 10px;border-radius:6px;
+    backdrop-filter:blur(4px);text-align:center;
+  }
+  .knee-safe-badge{
+    position:absolute;top:14px;right:60px;z-index:2;
+    background:rgba(126,201,159,.15);border:1px solid var(--green);
+    color:var(--green);padding:4px 10px;border-radius:100px;
+    font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    backdrop-filter:blur(4px);
+  }
+
+  .ex-body{padding:20px}
+  .ex-name{
+    font-family:'Fraunces',serif;font-size:21px;line-height:1.15;
+    letter-spacing:-.01em;margin-bottom:4px;font-weight:600;
+  }
+  .ex-target{
+    color:var(--accent);font-size:10px;font-weight:700;
+    letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;
+  }
+
+  .params{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    background:var(--panel-2);border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);margin-bottom:12px;
+  }
+  .param{padding:10px 6px;text-align:center;border-right:1px solid var(--line)}
+  .param:last-child{border-right:none}
+  .param .pl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:4px}
+  .param .pv{font-family:'Fraunces',serif;font-size:20px;color:var(--ink);line-height:1;font-weight:600}
+  .param .pv .unit{font-size:10px;color:var(--muted);margin-left:2px;font-family:'Inter',sans-serif;font-weight:500}
+
+  .rest-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 14px;
+    background:linear-gradient(90deg,rgba(232,93,138,.12) 0%,rgba(232,93,138,.06) 100%);
+    border:1px solid rgba(232,93,138,.25);
+    border-radius:12px;margin-bottom:14px;font-size:12px;
+    cursor:pointer;font-family:inherit;color:inherit;width:100%;
+  }
+  .rest-bar:active{background:rgba(232,93,138,.18)}
+  .rest-bar .icon{font-size:14px}
+  .rest-bar .lbl{color:var(--muted);font-weight:500;flex:1;text-align:left}
+  .rest-bar .val{color:var(--accent);font-weight:700;font-family:'JetBrains Mono',monospace}
+  .rest-bar .play-icon{
+    margin-left:8px;color:var(--accent);font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.1em;
+  }
+
+  .tips-toggle{
+    background:transparent;border:1px solid var(--line);
+    color:var(--muted);width:100%;padding:11px;border-radius:12px;
+    font-size:11px;font-weight:700;letter-spacing:.15em;
+    text-transform:uppercase;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .tips-toggle:active{background:var(--panel-2)}
+  .tips-toggle .arrow{transition:transform .2s ease;font-size:9px}
+  .tips-toggle.open .arrow{transform:rotate(180deg)}
+  .tips{margin-top:12px;display:none}
+  .tips.open{display:block}
+  .tips-section-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:8px;margin-top:8px;
+  }
+  .tip{
+    padding:11px 13px;background:var(--panel-2);border-left:2px solid var(--accent);
+    border-radius:0 10px 10px 0;font-size:13px;color:#e3d3d9;line-height:1.55;
+    margin-bottom:6px;
+  }
+  .tip strong{color:var(--ink);font-weight:700}
+  .warn{
+    padding:11px 13px;background:rgba(232,194,133,.08);
+    border-left:2px solid var(--gold);border-radius:0 10px 10px 0;
+    font-size:13px;color:#e3d3d9;line-height:1.55;margin-bottom:6px;
+  }
+  .warn strong{color:var(--gold);font-weight:700}
+  .pro{
+    padding:11px 13px;background:rgba(126,201,159,.07);
+    border-left:2px solid var(--green);border-radius:0 10px 10px 0;
+    font-size:13px;color:#e3d3d9;line-height:1.55;margin-bottom:6px;
+  }
+  .pro strong{color:var(--green);font-weight:700}
+  .knee-note{
+    padding:11px 13px;background:rgba(232,93,138,.06);
+    border-left:2px solid var(--accent-soft);border-radius:0 10px 10px 0;
+    font-size:13px;color:#e3d3d9;line-height:1.55;margin-bottom:6px;
+  }
+  .knee-note strong{color:var(--accent-soft);font-weight:700}
+
+  /* REST DAY */
+  .rest-screen{padding:60px 20px;text-align:center}
+  .rest-screen .icon{font-size:56px;margin-bottom:16px}
+  .rest-screen h2{
+    font-family:'Fraunces',serif;font-size:32px;font-weight:600;
+    color:var(--accent-soft);margin-bottom:12px;font-style:italic;
+  }
+  .rest-screen p{color:#d8c6cd;font-size:14px;max-width:380px;margin:0 auto 24px;line-height:1.6}
+  .rest-tips{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:20px;padding:20px;text-align:left;
+    max-width:380px;margin:0 auto;
+  }
+  .rest-tips h3{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--accent);text-transform:uppercase;
+    letter-spacing:.15em;margin-bottom:12px;font-weight:700;
+  }
+  .rest-tips li{font-size:13px;color:#d8c6cd;margin-bottom:10px;padding-left:18px;position:relative;line-height:1.5}
+  .rest-tips li::before{content:'✿';position:absolute;left:0;color:var(--accent-soft);font-size:10px;top:2px}
+  .rest-tips li:last-child{margin-bottom:0}
+
+  /* TIMER OVERLAY */
+  .timer-overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(15,10,12,.97);backdrop-filter:blur(20px);
+    display:none;align-items:center;justify-content:center;
+    padding:20px;flex-direction:column;
+  }
+  .timer-overlay.active{display:flex}
+  .timer-circle{
+    width:240px;height:240px;border-radius:50%;
+    background:linear-gradient(135deg,#2a141f 0%,#0f0a0c 100%);
+    border:2px solid var(--accent);position:relative;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    box-shadow:0 0 60px rgba(232,93,138,.3);
+  }
+  .timer-circle::before{
+    content:'';position:absolute;inset:-2px;border-radius:50%;
+    background:conic-gradient(from -90deg, var(--accent) 0%, var(--accent-soft) var(--p,0%), var(--line) var(--p,0%), var(--line) 100%);
+    z-index:-1;-webkit-mask:radial-gradient(circle, transparent 116px, black 118px);
+    mask:radial-gradient(circle, transparent 116px, black 118px);
+  }
+  .timer-display{font-family:'Fraunces',serif;font-size:72px;line-height:1;color:var(--ink);font-weight:500}
+  .timer-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.2em;font-weight:700;margin-top:8px}
+  .timer-controls{display:flex;gap:12px;margin-top:32px}
+  .timer-btn{
+    background:var(--panel);border:1px solid var(--line);
+    color:var(--ink);padding:14px 22px;border-radius:14px;
+    font-size:13px;font-weight:600;cursor:pointer;
+    text-transform:uppercase;letter-spacing:.1em;font-family:inherit;
+  }
+  .timer-btn.primary{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);
+    border-color:var(--accent);color:#fff;
+  }
+  .timer-btn:active{transform:scale(.96)}
+  .timer-presets{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap;justify-content:center}
+  .timer-preset{
+    background:var(--panel);border:1px solid var(--line);
+    color:var(--muted);padding:8px 14px;border-radius:100px;
+    font-size:12px;font-weight:600;cursor:pointer;font-family:'JetBrains Mono',monospace;
+  }
+  .timer-preset:active{background:var(--panel-2)}
+  .timer-preset.active{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-deep) 100%);
+    border-color:var(--accent);color:#fff;
+  }
+
+  /* CARDIO INTRO BANNER */
+  .cardio-intro{
+    margin:16px 12px 0;
+    background:linear-gradient(135deg,rgba(232,93,138,.12) 0%,rgba(232,93,138,.04) 100%);
+    border:1px solid rgba(232,93,138,.3);
+    border-radius:16px;padding:16px 18px;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .cardio-intro-icon{
+    font-size:24px;flex-shrink:0;
+  }
+  .cardio-intro-text{
+    font-size:13px;color:#e3d3d9;line-height:1.55;
+  }
+  .cardio-intro-text strong{color:var(--accent);font-weight:700}
+  .cardio-intro-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;color:var(--accent);font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;
+  }
+
+  /* BONUS FINISHER */
+  .bonus-finisher{
+    margin:24px 12px 0;
+    background:linear-gradient(135deg,rgba(232,194,133,.08) 0%,rgba(232,194,133,.02) 100%);
+    border:1px dashed rgba(232,194,133,.4);
+    border-radius:20px;padding:20px;
+  }
+  .bonus-header{
+    display:flex;align-items:center;gap:8px;margin-bottom:6px;
+  }
+  .bonus-badge{
+    background:rgba(232,194,133,.15);color:var(--gold);
+    padding:4px 10px;border-radius:100px;
+    font-family:'JetBrains Mono',monospace;font-size:9px;
+    font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  }
+  .bonus-title{
+    font-family:'Fraunces',serif;font-size:20px;line-height:1.1;
+    font-weight:600;color:var(--gold);font-style:italic;margin-bottom:4px;
+  }
+  .bonus-desc{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+  .bonus-ex-list{display:flex;flex-direction:column;gap:10px}
+  .bonus-ex{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+    display:flex;align-items:stretch;
+  }
+  .bonus-ex-img{
+    width:90px;flex-shrink:0;
+    background:linear-gradient(180deg,#2a141f 0%,#1a0f15 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .bonus-ex-img svg{width:100%;height:100%}
+  .bonus-ex-body{padding:12px 14px;flex:1;min-width:0}
+  .bonus-ex-name{font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.2}
+  .bonus-ex-meta{
+    display:flex;gap:10px;font-size:11px;color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .bonus-ex-meta span strong{color:var(--ink);font-weight:700}
+
+  .day-done{margin:20px 12px 0}
+  .done-btn{
+    width:100%;
+    background:linear-gradient(135deg,var(--green) 0%,#5fb88a 100%);
+    color:#0f2519;
+    border:none;padding:18px;border-radius:16px;
+    font-size:15px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;cursor:pointer;font-family:inherit;
+  }
+  .done-btn:active{transform:scale(.98)}
+  .done-btn.completed{background:var(--panel);color:var(--green);border:1px solid var(--green)}
+
+  /* SVG styles for illustrations */
+  .body-fill{fill:var(--body-fill);stroke:var(--body-stroke);stroke-width:1}
+  .body-shade{fill:#2e1f28}
+  .muscle-primary{fill:var(--muscle);opacity:.92;filter:drop-shadow(0 0 4px var(--muscle-glow))}
+  .muscle-secondary{fill:#9b3a5d;opacity:.65}
+  .equipment{fill:#5a4550;stroke:#3a2832;stroke-width:1}
+  .equipment-dark{fill:#3a2832;stroke:#2a1e25;stroke-width:1}
+  .equipment-bar{fill:#7a6470}
+  .ground{stroke:#2a1e25;stroke-width:1;stroke-dasharray:2 4;opacity:.5}
+  .hair{fill:#5a3a48}
+
+  @media(min-width:720px){
+    .home,.exercises{max-width:680px;margin-left:auto;margin-right:auto}
+    .day-hero{padding-left:24px;padding-right:24px}
+    .day-title{font-size:36px}
+    .home-hero h1{font-size:44px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="top">
+  <div class="top-title">my<span class="accent">·</span>workout</div>
+  <button class="reset-btn" id="resetBtn" style="display:none">Скинути день</button>
+</header>
+
+<!-- HOME -->
+<main id="screen-home" class="home">
+  <div class="home-hero">
+    <div class="lbl">Сьогодні</div>
+    <h1 id="todayTitle">Обери день</h1>
+    <div class="sub" id="todaySub">4 тренування на тиждень · підтягуємо форму без перевантаження колін</div>
+  </div>
+
+  <div class="quick-stats">
+    <div class="qstat"><div class="v" id="statWeek">0/4</div><div class="l">Цього тижня</div></div>
+    <div class="qstat"><div class="v" id="statStreak">0</div><div class="l">Streak днів</div></div>
+    <div class="qstat"><div class="v" id="statTotal">0</div><div class="l">Всього</div></div>
+  </div>
+
+  <div class="home-section-title">Розклад тижня</div>
+  <div class="day-list" id="dayList"></div>
+</main>
+
+<!-- DAY SCREEN -->
+<main id="screen-day" class="day-screen">
+  <div class="day-hero">
+    <div class="day-tag" id="dayTag"></div>
+    <h2 class="day-title" id="dayTitle"></h2>
+    <div class="day-focus" id="dayFocus"></div>
+    <div class="day-stats" id="dayStatsMeta"></div>
+  </div>
+  <div class="day-progress">
+    <div class="progress-bar"><div class="progress-fill" id="dayProgressFill"></div></div>
+    <div class="day-progress-text"><strong id="dayProgressText">0/0</strong> вправ</div>
+  </div>
+  <div class="exercises" id="exercisesList"></div>
+  <div class="day-done">
+    <button class="done-btn" id="doneBtn">Завершити тренування</button>
+  </div>
+</main>
+
+<!-- TIMER -->
+<div class="timer-overlay" id="timerOverlay">
+  <div class="timer-circle">
+    <div class="timer-display" id="timerDisplay">1:30</div>
+    <div class="timer-label">Відпочинок</div>
+  </div>
+  <div class="timer-presets">
+    <button class="timer-preset" data-sec="45">0:45</button>
+    <button class="timer-preset" data-sec="60">1:00</button>
+    <button class="timer-preset active" data-sec="90">1:30</button>
+    <button class="timer-preset" data-sec="120">2:00</button>
+  </div>
+  <div class="timer-controls">
+    <button class="timer-btn" id="timerCloseBtn">Закрити</button>
+    <button class="timer-btn primary" id="timerStartBtn">Старт</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ILLUSTRATIONS — exercise pose + muscle highlight
+// Each SVG shows woman doing the exercise + pink highlights working muscles
+// viewBox is 300x220
+// ============================================================
+const ILLUSTRATIONS = {
+
+  // ===== HIP THRUST (ягодичний міст зі штангою) =====
+  'hip-thrust': `
+    <svg viewBox="0 0 300 220">
+      <!-- bench -->
+      <rect class="equipment" x="20" y="100" width="80" height="20" rx="2"/>
+      <rect class="equipment-dark" x="22" y="120" width="6" height="50"/>
+      <rect class="equipment-dark" x="92" y="120" width="6" height="50"/>
+      <!-- barbell -->
+      <line x1="100" y1="105" x2="280" y2="105" stroke="#7a6470" stroke-width="2"/>
+      <circle class="equipment" cx="260" cy="105" r="22"/>
+      <circle fill="#3a2832" cx="260" cy="105" r="8"/>
+      <!-- body lying back -->
+      <!-- head on bench -->
+      <ellipse class="body-fill" cx="55" cy="90" rx="14" ry="16"/>
+      <path class="hair" d="M42 78 Q45 70 55 70 Q70 70 70 85 L70 95 Q60 80 50 88 Z"/>
+      <!-- neck/shoulders -->
+      <path class="body-fill" d="M65 95 L80 100 L80 115 L60 110 Z"/>
+      <!-- torso (horizontal, hips raised) -->
+      <path class="body-fill" d="M75 105 Q90 102 110 100 L160 95 Q180 95 195 100 L195 130 Q175 130 155 132 L110 135 Q90 132 75 130 Z"/>
+      <!-- glutes (PRIMARY) - elevated -->
+      <path class="muscle-primary" d="M170 90 Q195 85 215 95 Q220 110 215 125 Q195 135 170 130 Z"/>
+      <!-- hamstrings (secondary) going down -->
+      <path class="muscle-secondary" d="M210 120 L240 130 L250 175 L230 180 L210 140 Z"/>
+      <!-- front leg (other side) -->
+      <path class="body-fill" d="M215 105 L255 115 L265 160 L245 165 Z"/>
+      <!-- shins / feet planted -->
+      <path class="body-fill" d="M245 165 L255 195 L235 195 L225 175 Z"/>
+      <path class="body-fill" d="M250 175 L260 195 L240 195 L230 180 Z"/>
+      <!-- ground line -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== ROMANIAN DEADLIFT (румунська тяга) =====
+  'rdl': `
+    <svg viewBox="0 0 300 220">
+      <!-- body bent forward -->
+      <!-- head -->
+      <ellipse class="body-fill" cx="150" cy="60" rx="14" ry="17"/>
+      <path class="hair" d="M137 50 Q140 42 150 42 Q165 42 165 56 L165 62 Q155 50 142 56 Z"/>
+      <!-- neck/torso bent forward -->
+      <path class="body-fill" d="M142 75 L158 75 L175 110 L170 130 L130 130 L125 110 Z"/>
+      <!-- arms hanging down -->
+      <path class="body-fill" d="M130 105 L122 145 L130 150 L138 110 Z"/>
+      <path class="body-fill" d="M170 105 L178 145 L170 150 L162 110 Z"/>
+      <!-- barbell in hands -->
+      <line x1="100" y1="148" x2="200" y2="148" stroke="#7a6470" stroke-width="2.5"/>
+      <circle class="equipment" cx="110" cy="148" r="14"/>
+      <circle class="equipment" cx="190" cy="148" r="14"/>
+      <!-- legs slightly bent at knees -->
+      <!-- thighs -->
+      <path class="body-fill" d="M125 130 L135 135 L142 195 L128 197 Z"/>
+      <path class="body-fill" d="M165 135 L175 130 L172 197 L158 195 Z"/>
+      <!-- HAMSTRINGS highlighted (back of thigh) -->
+      <path class="muscle-primary" d="M130 132 L141 132 L143 195 L132 195 Z"/>
+      <path class="muscle-primary" d="M159 132 L170 132 L168 195 L157 195 Z"/>
+      <!-- GLUTES highlighted -->
+      <path class="muscle-primary" d="M125 115 Q150 108 175 115 Q178 130 172 138 Q150 135 128 138 Z"/>
+      <!-- lower back (secondary) -->
+      <path class="muscle-secondary" d="M138 85 L162 85 L168 115 L132 115 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== HIP ABDUCTION MACHINE (відведення в тренажері) =====
+  'hip-abduction': `
+    <svg viewBox="0 0 300 220">
+      <!-- seat -->
+      <rect class="equipment" x="120" y="100" width="60" height="40" rx="4"/>
+      <rect class="equipment-dark" x="115" y="65" width="70" height="40" rx="4"/>
+      <!-- pads (sides) -->
+      <rect class="equipment" x="60" y="105" width="14" height="40" rx="4"/>
+      <rect class="equipment" x="226" y="105" width="14" height="40" rx="4"/>
+      <!-- body seated -->
+      <ellipse class="body-fill" cx="150" cy="55" rx="13" ry="15"/>
+      <path class="hair" d="M138 46 Q140 38 150 38 Q163 38 163 52 L163 58 Q154 47 142 53 Z"/>
+      <path class="body-fill" d="M138 68 L162 68 L172 100 L128 100 Z"/>
+      <!-- arms on sides -->
+      <path class="body-fill" d="M128 80 L120 105 L130 108 L138 85 Z"/>
+      <path class="body-fill" d="M172 80 L180 105 L170 108 L162 85 Z"/>
+      <!-- legs spread out -->
+      <path class="body-fill" d="M125 100 L75 115 L78 145 L130 130 Z"/>
+      <path class="body-fill" d="M175 100 L225 115 L222 145 L170 130 Z"/>
+      <!-- shins angled -->
+      <path class="body-fill" d="M78 145 L62 175 L78 178 L92 148 Z"/>
+      <path class="body-fill" d="M222 145 L238 175 L222 178 L208 148 Z"/>
+      <!-- GLUTES MEDIUS highlighted (outer glute) -->
+      <ellipse class="muscle-primary" cx="118" cy="115" rx="14" ry="10"/>
+      <ellipse class="muscle-primary" cx="182" cy="115" rx="14" ry="10"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== LEG CURL (згинання ніг лежачи) =====
+  'leg-curl': `
+    <svg viewBox="0 0 300 220">
+      <!-- machine bench (horizontal) -->
+      <rect class="equipment" x="40" y="95" width="180" height="22" rx="3"/>
+      <rect class="equipment-dark" x="45" y="117" width="8" height="55"/>
+      <rect class="equipment-dark" x="207" y="117" width="8" height="55"/>
+      <!-- roller pad for legs -->
+      <circle class="equipment" cx="245" cy="80" r="10"/>
+      <rect class="equipment" x="235" y="78" width="20" height="6" rx="2"/>
+      <!-- body lying face down on bench -->
+      <!-- head -->
+      <ellipse class="body-fill" cx="58" cy="90" rx="13" ry="10"/>
+      <path class="hair" d="M45 85 Q48 78 58 78 Q70 78 70 87 Z"/>
+      <!-- torso lying -->
+      <path class="body-fill" d="M65 90 L130 88 L130 105 L65 105 Z"/>
+      <!-- arms gripping handles -->
+      <path class="body-fill" d="M65 92 L40 98 L40 105 L65 100 Z"/>
+      <!-- hips/glutes -->
+      <path class="body-fill" d="M130 88 L160 88 L160 110 L130 110 Z"/>
+      <!-- thighs (horizontal on bench) -->
+      <path class="body-fill" d="M160 90 L220 90 L220 108 L160 108 Z"/>
+      <!-- shins (curled up, ~45 degrees) -->
+      <path class="body-fill" d="M218 90 L246 70 L252 80 L222 100 Z"/>
+      <!-- HAMSTRINGS highlighted -->
+      <path class="muscle-primary" d="M160 92 L218 92 L218 106 L160 106 Z"/>
+      <!-- glutes hint (secondary) -->
+      <path class="muscle-secondary" d="M132 90 L158 90 L158 108 L132 108 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="195" x2="285" y2="195"/>
+    </svg>
+  `,
+
+  // ===== HYPEREXTENSION (гіперекстензія) =====
+  'hyper': `
+    <svg viewBox="0 0 300 220">
+      <!-- hyper bench (angled) -->
+      <rect class="equipment" x="60" y="100" width="100" height="18" rx="3" transform="rotate(-15 110 109)"/>
+      <!-- foot pad -->
+      <rect class="equipment-dark" x="170" y="155" width="40" height="14" rx="2"/>
+      <rect class="equipment-dark" x="178" y="169" width="6" height="30"/>
+      <rect class="equipment-dark" x="196" y="169" width="6" height="30"/>
+      <!-- body in extended position (horizontal, back arched) -->
+      <!-- head down/extended forward -->
+      <ellipse class="body-fill" cx="55" cy="115" rx="13" ry="15"/>
+      <path class="hair" d="M42 105 Q43 96 55 96 Q68 96 68 112 Q60 108 48 112 Z"/>
+      <!-- arms behind head -->
+      <path class="body-fill" d="M55 100 L40 85 L48 80 L62 96 Z"/>
+      <path class="body-fill" d="M68 100 L82 85 L75 80 L62 96 Z"/>
+      <!-- torso/back -->
+      <path class="body-fill" d="M68 110 L70 130 L155 142 L160 122 Z"/>
+      <!-- hips on pad -->
+      <path class="body-fill" d="M155 122 L185 130 L185 152 L150 145 Z"/>
+      <!-- legs straight back -->
+      <path class="body-fill" d="M180 135 L235 150 L235 168 L180 155 Z"/>
+      <!-- LOWER BACK highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M85 118 L150 130 L155 142 L88 132 Z"/>
+      <!-- GLUTES (PRIMARY) -->
+      <path class="muscle-primary" d="M152 125 L182 132 L182 148 L150 142 Z"/>
+      <!-- HAMSTRINGS (secondary) -->
+      <path class="muscle-secondary" d="M180 140 L230 152 L230 162 L180 152 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== PLANK (планка) =====
+  'plank': `
+    <svg viewBox="0 0 300 220">
+      <!-- body in plank position (horizontal) -->
+      <!-- head -->
+      <ellipse class="body-fill" cx="55" cy="125" rx="13" ry="15"/>
+      <path class="hair" d="M42 115 Q43 107 55 107 Q67 107 67 122 Q58 116 47 121 Z"/>
+      <!-- forearms on ground -->
+      <rect class="body-fill" x="35" y="138" width="50" height="12" rx="4"/>
+      <!-- upper arm (vertical from shoulder down to elbow) -->
+      <path class="body-fill" d="M58 130 L52 145 L72 145 L72 130 Z"/>
+      <!-- shoulders/torso (horizontal) -->
+      <path class="body-fill" d="M72 122 L160 125 L160 145 L72 145 Z"/>
+      <!-- hips -->
+      <path class="body-fill" d="M160 124 L195 128 L195 148 L160 144 Z"/>
+      <!-- legs straight back -->
+      <path class="body-fill" d="M190 130 L260 145 L260 156 L190 144 Z"/>
+      <!-- feet (toes on ground) -->
+      <path class="body-fill" d="M255 150 L275 155 L275 165 L255 158 Z"/>
+      <!-- ABS highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M85 128 L155 132 L155 145 L85 142 Z"/>
+      <line x1="120" y1="128" x2="120" y2="143" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <line x1="95" y1="135" x2="150" y2="138" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <!-- core/lower back (secondary) -->
+      <path class="muscle-secondary" d="M160 130 L190 134 L190 144 L160 142 Z" opacity=".5"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="175" x2="285" y2="175"/>
+    </svg>
+  `,
+
+  // ===== CHEST PRESS MACHINE (жим в тренажері) =====
+  'chest-press': `
+    <svg viewBox="0 0 300 220">
+      <!-- seat back -->
+      <rect class="equipment-dark" x="60" y="55" width="14" height="120" rx="3"/>
+      <!-- seat -->
+      <rect class="equipment" x="74" y="125" width="80" height="14" rx="3"/>
+      <!-- handles (pushed forward) -->
+      <rect class="equipment" x="200" y="80" width="14" height="14" rx="3"/>
+      <rect class="equipment" x="200" y="105" width="14" height="14" rx="3"/>
+      <line x1="155" y1="87" x2="200" y2="87" stroke="#7a6470" stroke-width="3"/>
+      <line x1="155" y1="112" x2="200" y2="112" stroke="#7a6470" stroke-width="3"/>
+      <!-- body seated -->
+      <!-- head -->
+      <ellipse class="body-fill" cx="100" cy="65" rx="13" ry="15"/>
+      <path class="hair" d="M87 55 Q90 47 100 47 Q113 47 113 61 L113 70 Q103 56 90 62 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M88 78 L112 78 L125 125 L85 125 Z"/>
+      <!-- arms extended forward -->
+      <path class="body-fill" d="M115 85 L155 88 L155 100 L115 95 Z"/>
+      <path class="body-fill" d="M118 110 L155 110 L155 120 L118 115 Z"/>
+      <!-- legs sitting -->
+      <path class="body-fill" d="M88 130 L100 195 L115 195 L115 135 Z"/>
+      <path class="body-fill" d="M120 130 L125 195 L140 195 L130 135 Z"/>
+      <!-- CHEST highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M88 80 L112 80 L112 110 L88 110 Z"/>
+      <line x1="100" y1="80" x2="100" y2="110" stroke="#0f0a0c" stroke-width="1" opacity=".25"/>
+      <!-- shoulders (secondary) -->
+      <ellipse class="muscle-secondary" cx="115" cy="85" rx="6" ry="8"/>
+      <!-- triceps (secondary, on back of arm visible from side) -->
+      <path class="muscle-secondary" d="M125 95 L150 96 L150 102 L125 102 Z" opacity=".5"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== LAT PULLDOWN (тяга верхнього блоку) =====
+  'lat-pulldown': `
+    <svg viewBox="0 0 300 220">
+      <!-- cable from top -->
+      <line x1="150" y1="10" x2="150" y2="50" stroke="#3a2832" stroke-width="2"/>
+      <!-- bar -->
+      <line x1="105" y1="52" x2="195" y2="52" stroke="#7a6470" stroke-width="4"/>
+      <!-- knee pads -->
+      <rect class="equipment" x="130" y="150" width="40" height="10" rx="2"/>
+      <rect class="equipment-dark" x="140" y="160" width="20" height="20"/>
+      <!-- body seated -->
+      <ellipse class="body-fill" cx="150" cy="80" rx="13" ry="15"/>
+      <path class="hair" d="M137 68 Q140 60 150 60 Q163 60 163 74 L163 82 Q154 70 142 76 Z"/>
+      <!-- arms reaching up -->
+      <path class="body-fill" d="M120 80 L108 50 L116 47 L130 78 Z"/>
+      <path class="body-fill" d="M180 80 L192 50 L184 47 L170 78 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M138 92 L162 92 L172 145 L128 145 Z"/>
+      <!-- thighs sitting -->
+      <path class="body-fill" d="M128 145 L122 195 L142 195 L148 150 Z"/>
+      <path class="body-fill" d="M172 145 L178 195 L158 195 L152 150 Z"/>
+      <!-- LATS highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M125 92 L150 92 L155 145 L130 140 Z"/>
+      <path class="muscle-primary" d="M175 92 L150 92 L145 145 L170 140 Z"/>
+      <!-- biceps (secondary) -->
+      <ellipse class="muscle-secondary" cx="115" cy="68" rx="5" ry="12"/>
+      <ellipse class="muscle-secondary" cx="185" cy="68" rx="5" ry="12"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== SEATED ROW (тяга горизонтального блоку) =====
+  'seated-row': `
+    <svg viewBox="0 0 300 220">
+      <!-- seat platform -->
+      <rect class="equipment" x="60" y="155" width="100" height="14" rx="2"/>
+      <!-- foot rest -->
+      <rect class="equipment-dark" x="220" y="140" width="40" height="40" rx="3"/>
+      <!-- cable to handle -->
+      <line x1="170" y1="115" x2="230" y2="135" stroke="#7a6470" stroke-width="2"/>
+      <rect class="equipment" x="155" y="108" width="20" height="14" rx="2"/>
+      <!-- body seated, pulling handle to torso -->
+      <!-- head -->
+      <ellipse class="body-fill" cx="95" cy="80" rx="13" ry="15"/>
+      <path class="hair" d="M82 70 Q85 62 95 62 Q108 62 108 76 L108 82 Q98 71 86 77 Z"/>
+      <!-- torso upright -->
+      <path class="body-fill" d="M83 92 L107 92 L115 145 L75 145 Z"/>
+      <!-- arms pulled in (elbows back) -->
+      <path class="body-fill" d="M110 100 L155 110 L155 122 L110 115 Z"/>
+      <!-- legs extended forward (slight bend) -->
+      <path class="body-fill" d="M105 145 L210 152 L210 168 L95 160 Z"/>
+      <path class="body-fill" d="M115 145 L215 152 L215 175 L100 168 Z" opacity=".7"/>
+      <!-- MID BACK highlighted (PRIMARY) - between shoulder blades -->
+      <path class="muscle-primary" d="M85 95 L105 95 L108 130 L82 130 Z"/>
+      <!-- LATS (PRIMARY) -->
+      <path class="muscle-primary" d="M75 100 L85 100 L88 140 L73 138 Z"/>
+      <path class="muscle-primary" d="M115 100 L105 100 L102 140 L117 138 Z"/>
+      <!-- biceps secondary -->
+      <ellipse class="muscle-secondary" cx="115" cy="110" rx="4" ry="6"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== DUMBBELL SHOULDER PRESS SEATED =====
+  'shoulder-press': `
+    <svg viewBox="0 0 300 220">
+      <!-- seat with backrest -->
+      <rect class="equipment-dark" x="115" y="80" width="10" height="80" rx="2"/>
+      <rect class="equipment" x="125" y="135" width="55" height="14" rx="2"/>
+      <!-- body seated -->
+      <ellipse class="body-fill" cx="148" cy="55" rx="13" ry="15"/>
+      <path class="hair" d="M135 45 Q138 37 148 37 Q161 37 161 51 L161 58 Q152 47 140 53 Z"/>
+      <!-- arms raised, dumbbells overhead -->
+      <path class="body-fill" d="M132 65 L120 30 L130 27 L142 62 Z"/>
+      <path class="body-fill" d="M164 65 L176 30 L166 27 L154 62 Z"/>
+      <!-- dumbbells -->
+      <rect class="equipment" x="108" y="22" width="20" height="14" rx="2"/>
+      <rect class="equipment-dark" x="114" y="14" width="8" height="30" rx="2"/>
+      <rect class="equipment" x="168" y="22" width="20" height="14" rx="2"/>
+      <rect class="equipment-dark" x="174" y="14" width="8" height="30" rx="2"/>
+      <!-- torso -->
+      <path class="body-fill" d="M136 68 L160 68 L168 135 L128 135 Z"/>
+      <!-- thighs -->
+      <path class="body-fill" d="M130 138 L132 195 L150 195 L150 142 Z"/>
+      <path class="body-fill" d="M166 138 L164 195 L150 195 L150 142 Z"/>
+      <!-- SHOULDERS highlighted (PRIMARY) -->
+      <ellipse class="muscle-primary" cx="128" cy="72" rx="9" ry="12"/>
+      <ellipse class="muscle-primary" cx="168" cy="72" rx="9" ry="12"/>
+      <!-- triceps (secondary) on back of upper arm -->
+      <path class="muscle-secondary" d="M120 35 L128 35 L130 60 L122 60 Z"/>
+      <path class="muscle-secondary" d="M168 35 L176 35 L174 60 L166 60 Z"/>
+      <!-- upper chest (secondary) -->
+      <path class="muscle-secondary" d="M138 78 L158 78 L158 90 L138 90 Z" opacity=".5"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== LATERAL RAISE (махи в сторони) =====
+  'lateral-raise': `
+    <svg viewBox="0 0 300 220">
+      <!-- body standing, arms out to sides -->
+      <ellipse class="body-fill" cx="150" cy="55" rx="13" ry="15"/>
+      <path class="hair" d="M137 45 Q140 37 150 37 Q163 37 163 51 L163 58 Q154 47 142 53 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M138 68 L162 68 L170 140 L130 140 Z"/>
+      <!-- arms extended to sides at shoulder height -->
+      <path class="body-fill" d="M135 75 L75 80 L75 90 L135 88 Z"/>
+      <path class="body-fill" d="M165 75 L225 80 L225 90 L165 88 Z"/>
+      <!-- dumbbells -->
+      <rect class="equipment" x="55" y="78" width="14" height="14" rx="2"/>
+      <rect class="equipment-dark" x="46" y="80" width="9" height="10" rx="1"/>
+      <rect class="equipment-dark" x="69" y="80" width="9" height="10" rx="1"/>
+      <rect class="equipment" x="231" y="78" width="14" height="14" rx="2"/>
+      <rect class="equipment-dark" x="222" y="80" width="9" height="10" rx="1"/>
+      <rect class="equipment-dark" x="245" y="80" width="9" height="10" rx="1"/>
+      <!-- legs -->
+      <path class="body-fill" d="M132 143 L138 195 L148 195 L148 145 Z"/>
+      <path class="body-fill" d="M168 143 L162 195 L152 195 L152 145 Z"/>
+      <!-- SIDE DELTS highlighted (PRIMARY) -->
+      <ellipse class="muscle-primary" cx="130" cy="80" rx="11" ry="10"/>
+      <ellipse class="muscle-primary" cx="170" cy="80" rx="11" ry="10"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== TRICEPS ROPE PUSHDOWN =====
+  'triceps-pushdown': `
+    <svg viewBox="0 0 300 220">
+      <!-- cable from top -->
+      <line x1="150" y1="10" x2="150" y2="60" stroke="#3a2832" stroke-width="2"/>
+      <!-- rope handle -->
+      <path d="M140 60 Q140 90 132 110" stroke="#9a7e8a" stroke-width="3" fill="none"/>
+      <path d="M160 60 Q160 90 168 110" stroke="#9a7e8a" stroke-width="3" fill="none"/>
+      <!-- body standing, slight forward lean, elbows tucked -->
+      <ellipse class="body-fill" cx="150" cy="50" rx="13" ry="15"/>
+      <path class="hair" d="M137 40 Q140 32 150 32 Q163 32 163 46 L163 53 Q154 42 142 48 Z"/>
+      <!-- torso slightly forward -->
+      <path class="body-fill" d="M138 63 L162 63 L170 135 L130 135 Z"/>
+      <!-- upper arms vertical (elbow tucked) -->
+      <path class="body-fill" d="M134 70 L128 110 L138 112 L142 72 Z"/>
+      <path class="body-fill" d="M166 70 L172 110 L162 112 L158 72 Z"/>
+      <!-- forearms pushing down at angle -->
+      <path class="body-fill" d="M130 110 L125 145 L135 145 L140 110 Z"/>
+      <path class="body-fill" d="M170 110 L175 145 L165 145 L160 110 Z"/>
+      <!-- legs -->
+      <path class="body-fill" d="M132 138 L138 195 L148 195 L148 140 Z"/>
+      <path class="body-fill" d="M168 138 L162 195 L152 195 L152 140 Z"/>
+      <!-- TRICEPS highlighted (back of upper arm, PRIMARY) -->
+      <path class="muscle-primary" d="M126 72 L134 72 L132 110 L124 110 Z"/>
+      <path class="muscle-primary" d="M166 72 L174 72 L176 110 L168 110 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== DB BICEPS CURL =====
+  'biceps-curl': `
+    <svg viewBox="0 0 300 220">
+      <!-- body standing, dumbbells curled up -->
+      <ellipse class="body-fill" cx="150" cy="50" rx="13" ry="15"/>
+      <path class="hair" d="M137 40 Q140 32 150 32 Q163 32 163 46 L163 53 Q154 42 142 48 Z"/>
+      <path class="body-fill" d="M138 63 L162 63 L170 140 L130 140 Z"/>
+      <!-- upper arms vertical -->
+      <path class="body-fill" d="M134 70 L128 100 L138 100 L142 72 Z"/>
+      <path class="body-fill" d="M166 70 L172 100 L162 100 L158 72 Z"/>
+      <!-- forearms curled up (towards shoulders) -->
+      <path class="body-fill" d="M130 100 L135 65 L143 68 L140 100 Z"/>
+      <path class="body-fill" d="M170 100 L165 65 L157 68 L160 100 Z"/>
+      <!-- dumbbells (near shoulders) -->
+      <rect class="equipment" x="128" y="55" width="14" height="14" rx="2"/>
+      <rect class="equipment-dark" x="120" y="57" width="8" height="10" rx="1"/>
+      <rect class="equipment" x="158" y="55" width="14" height="14" rx="2"/>
+      <rect class="equipment-dark" x="172" y="57" width="8" height="10" rx="1"/>
+      <!-- legs -->
+      <path class="body-fill" d="M132 143 L138 195 L148 195 L148 145 Z"/>
+      <path class="body-fill" d="M168 143 L162 195 L152 195 L152 145 Z"/>
+      <!-- BICEPS highlighted (front of upper arm flexed, PRIMARY) -->
+      <ellipse class="muscle-primary" cx="135" cy="82" rx="7" ry="13"/>
+      <ellipse class="muscle-primary" cx="165" cy="82" rx="7" ry="13"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== LEG PRESS (жим ногами) =====
+  'leg-press': `
+    <svg viewBox="0 0 300 220">
+      <!-- backrest at angle -->
+      <rect class="equipment-dark" x="40" y="100" width="14" height="100" rx="2" transform="rotate(-25 47 150)"/>
+      <!-- seat -->
+      <rect class="equipment" x="50" y="145" width="50" height="14" rx="2"/>
+      <!-- platform -->
+      <rect class="equipment" x="190" y="50" width="14" height="100" rx="2"/>
+      <rect class="equipment-dark" x="180" y="55" width="30" height="90" rx="3"/>
+      <!-- body lying back -->
+      <ellipse class="body-fill" cx="40" cy="115" rx="13" ry="14"/>
+      <path class="hair" d="M27 105 Q30 97 40 97 Q53 97 53 111 Q44 100 32 107 Z"/>
+      <!-- torso reclined -->
+      <path class="body-fill" d="M48 128 L60 122 L100 135 L95 158 L55 155 Z"/>
+      <!-- arms on rails -->
+      <path class="body-fill" d="M75 130 L78 165 L88 165 L85 135 Z"/>
+      <!-- thighs going forward to platform -->
+      <path class="body-fill" d="M95 138 L185 95 L188 115 L100 158 Z"/>
+      <!-- shins (vertical from knee to platform) -->
+      <path class="body-fill" d="M170 95 L180 60 L195 60 L185 95 Z"/>
+      <!-- QUADS highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M105 142 L175 105 L180 120 L110 156 Z"/>
+      <!-- glutes (secondary) -->
+      <path class="muscle-secondary" d="M85 140 L105 138 L108 155 L82 153 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== STEP-UP (підйом на ступінь) =====
+  'step-up': `
+    <svg viewBox="0 0 300 220">
+      <!-- step box -->
+      <rect class="equipment" x="170" y="150" width="100" height="35" rx="2"/>
+      <rect class="equipment-dark" x="170" y="183" width="100" height="6"/>
+      <!-- body stepping up, one foot on box -->
+      <ellipse class="body-fill" cx="150" cy="50" rx="13" ry="15"/>
+      <path class="hair" d="M137 40 Q140 32 150 32 Q163 32 163 46 L163 53 Q154 42 142 48 Z"/>
+      <path class="body-fill" d="M138 63 L162 63 L170 130 L130 130 Z"/>
+      <!-- arms with dumbbells at sides -->
+      <path class="body-fill" d="M133 75 L125 130 L135 132 L143 77 Z"/>
+      <path class="body-fill" d="M167 75 L175 130 L165 132 L157 77 Z"/>
+      <rect class="equipment" x="118" y="130" width="16" height="14" rx="2"/>
+      <rect class="equipment" x="166" y="130" width="16" height="14" rx="2"/>
+      <!-- standing leg (vertical, down to ground) -->
+      <path class="body-fill" d="M132 133 L130 195 L142 195 L142 135 Z"/>
+      <!-- raised leg (on box - bent at knee, foot on top) -->
+      <path class="body-fill" d="M170 133 L210 145 L215 158 L175 145 Z"/>
+      <!-- shin going down to box top -->
+      <path class="body-fill" d="M205 148 L215 150 L215 165 L205 165 Z"/>
+      <!-- GLUTES highlighted on raised leg side (PRIMARY) -->
+      <ellipse class="muscle-primary" cx="160" cy="135" rx="14" ry="9"/>
+      <!-- QUAD highlighted on raised leg (PRIMARY) -->
+      <path class="muscle-primary" d="M175 138 L208 148 L212 158 L178 148 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="160" y2="205"/>
+    </svg>
+  `,
+
+  // ===== BULGARIAN SPLIT SQUAT (болгарські випади) =====
+  'bulgarian': `
+    <svg viewBox="0 0 300 220">
+      <!-- bench behind -->
+      <rect class="equipment" x="200" y="155" width="80" height="14" rx="2"/>
+      <rect class="equipment-dark" x="205" y="169" width="6" height="30"/>
+      <rect class="equipment-dark" x="270" y="169" width="6" height="30"/>
+      <!-- body in split stance, descended position -->
+      <ellipse class="body-fill" cx="120" cy="60" rx="13" ry="15"/>
+      <path class="hair" d="M107 50 Q110 42 120 42 Q133 42 133 56 L133 63 Q124 52 112 58 Z"/>
+      <!-- torso slightly forward -->
+      <path class="body-fill" d="M108 73 L132 73 L140 135 L100 135 Z"/>
+      <!-- arms with dumbbells -->
+      <path class="body-fill" d="M105 85 L97 135 L107 137 L115 87 Z"/>
+      <path class="body-fill" d="M135 85 L143 135 L133 137 L125 87 Z"/>
+      <rect class="equipment" x="90" y="135" width="16" height="14" rx="2"/>
+      <rect class="equipment" x="134" y="135" width="16" height="14" rx="2"/>
+      <!-- front leg (bent ~90° at knee, thigh forward) -->
+      <path class="body-fill" d="M105 138 L98 195 L115 195 L118 145 Z"/>
+      <!-- back leg (going back to bench) -->
+      <path class="body-fill" d="M135 138 L195 155 L200 168 L140 150 Z"/>
+      <!-- back shin (from bench going down) -->
+      <path class="body-fill" d="M195 158 L205 195 L218 195 L208 165 Z"/>
+      <!-- GLUTES (PRIMARY) -->
+      <ellipse class="muscle-primary" cx="120" cy="138" rx="20" ry="10"/>
+      <!-- QUAD front leg (PRIMARY) -->
+      <path class="muscle-primary" d="M105 145 L116 145 L113 195 L100 195 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== CABLE GLUTE KICKBACK =====
+  'glute-kickback': `
+    <svg viewBox="0 0 300 220">
+      <!-- cable machine at floor level -->
+      <rect class="equipment-dark" x="225" y="170" width="40" height="30" rx="2"/>
+      <!-- ankle strap and cable -->
+      <line x1="230" y1="180" x2="195" y2="170" stroke="#7a6470" stroke-width="2"/>
+      <rect class="equipment" x="190" y="165" width="14" height="10" rx="2"/>
+      <!-- handles in front (for support) -->
+      <rect class="equipment-dark" x="35" y="85" width="14" height="60" rx="3"/>
+      <!-- body slightly leaning forward, gripping support -->
+      <ellipse class="body-fill" cx="100" cy="65" rx="13" ry="15"/>
+      <path class="hair" d="M87 55 Q90 47 100 47 Q113 47 113 61 L113 68 Q104 57 92 63 Z"/>
+      <path class="body-fill" d="M88 78 L112 78 L120 140 L80 140 Z"/>
+      <!-- arms forward to handles -->
+      <path class="body-fill" d="M85 85 L40 95 L45 105 L88 95 Z"/>
+      <path class="body-fill" d="M115 85 L60 95 L55 105 L112 95 Z"/>
+      <!-- standing leg -->
+      <path class="body-fill" d="M90 143 L92 195 L106 195 L106 148 Z"/>
+      <!-- kicked-back leg (extended behind, raised) -->
+      <path class="body-fill" d="M115 143 L180 158 L185 170 L120 155 Z"/>
+      <!-- foot with cuff -->
+      <path class="body-fill" d="M180 158 L195 165 L195 175 L182 170 Z"/>
+      <!-- GLUTE highlighted on extended leg (PRIMARY) -->
+      <ellipse class="muscle-primary" cx="125" cy="145" rx="14" ry="9"/>
+      <!-- HAMSTRING (secondary) -->
+      <path class="muscle-secondary" d="M135 150 L180 162 L185 170 L140 158 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== FACE PULL (тяга до обличчя) =====
+  'face-pull': `
+    <svg viewBox="0 0 300 220">
+      <!-- cable from upper position -->
+      <line x1="280" y1="40" x2="200" y2="75" stroke="#7a6470" stroke-width="2"/>
+      <!-- rope handle near face -->
+      <path d="M195 78 Q175 75 165 70" stroke="#9a7e8a" stroke-width="3" fill="none"/>
+      <path d="M195 78 Q175 82 165 88" stroke="#9a7e8a" stroke-width="3" fill="none"/>
+      <!-- body standing, pulling rope toward face -->
+      <ellipse class="body-fill" cx="100" cy="65" rx="13" ry="15"/>
+      <path class="hair" d="M87 55 Q90 47 100 47 Q113 47 113 61 L113 68 Q103 57 90 63 Z"/>
+      <path class="body-fill" d="M88 78 L112 78 L120 140 L80 140 Z"/>
+      <!-- arms pulled back wide (elbows out, hands near face) -->
+      <path class="body-fill" d="M115 80 L165 60 L170 70 L120 90 Z"/>
+      <path class="body-fill" d="M115 92 L165 88 L165 100 L120 100 Z"/>
+      <!-- legs -->
+      <path class="body-fill" d="M88 143 L92 195 L104 195 L104 148 Z"/>
+      <path class="body-fill" d="M116 143 L112 195 L100 195 L100 148 Z"/>
+      <!-- REAR DELTS highlighted (PRIMARY) -->
+      <ellipse class="muscle-primary" cx="118" cy="82" rx="9" ry="10"/>
+      <!-- upper back / traps (PRIMARY) -->
+      <path class="muscle-primary" d="M92 80 L110 80 L112 100 L90 100 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== ELLIPTICAL (еліпсоїд) =====
+  'elliptical': `
+    <svg viewBox="0 0 300 220">
+      <!-- machine frame -->
+      <rect class="equipment-dark" x="145" y="40" width="10" height="80" rx="2"/>
+      <!-- handles -->
+      <line x1="150" y1="50" x2="100" y2="80" stroke="#7a6470" stroke-width="4"/>
+      <line x1="150" y1="50" x2="200" y2="80" stroke="#7a6470" stroke-width="4"/>
+      <!-- foot platforms -->
+      <rect class="equipment" x="80" y="170" width="30" height="14" rx="2"/>
+      <rect class="equipment" x="190" y="170" width="30" height="14" rx="2"/>
+      <!-- base -->
+      <rect class="equipment-dark" x="60" y="184" width="180" height="16" rx="2"/>
+      <!-- body standing on machine -->
+      <ellipse class="body-fill" cx="150" cy="55" rx="13" ry="15"/>
+      <path class="hair" d="M137 45 Q140 37 150 37 Q163 37 163 51 L163 58 Q154 47 142 53 Z"/>
+      <path class="body-fill" d="M138 68 L162 68 L170 130 L130 130 Z"/>
+      <!-- arms gripping handles -->
+      <path class="body-fill" d="M133 75 L105 85 L108 95 L138 85 Z"/>
+      <path class="body-fill" d="M167 75 L195 85 L192 95 L162 85 Z"/>
+      <!-- legs (one bent forward, one back - elliptical motion) -->
+      <path class="body-fill" d="M132 133 L98 175 L110 180 L142 138 Z"/>
+      <path class="body-fill" d="M168 133 L202 175 L190 180 L158 138 Z"/>
+      <!-- cardio / heart pulse hint -->
+      <path d="M30 100 L40 100 L45 90 L52 110 L58 95 L65 100 L75 100" stroke="#e85d8a" stroke-width="2" fill="none" opacity=".5"/>
+      <text x="45" y="80" fill="#e85d8a" font-family="JetBrains Mono" font-size="8" font-weight="700" opacity=".7">CARDIO</text>
+    </svg>
+  `,
+
+  // ===== LEG EXTENSION SAFE (з обмеженою амплітудою) =====
+  'leg-ext-safe': `
+    <svg viewBox="0 0 300 220">
+      <!-- machine back -->
+      <rect class="equipment-dark" x="40" y="55" width="10" height="100" rx="2"/>
+      <!-- seat -->
+      <rect class="equipment" x="50" y="130" width="80" height="14" rx="2"/>
+      <!-- roller pad -->
+      <circle class="equipment" cx="200" cy="120" r="10"/>
+      <rect class="equipment" x="190" y="118" width="20" height="5" rx="2"/>
+      <!-- body seated -->
+      <ellipse class="body-fill" cx="80" cy="65" rx="13" ry="15"/>
+      <path class="hair" d="M67 55 Q70 47 80 47 Q93 47 93 61 L93 68 Q83 57 72 63 Z"/>
+      <path class="body-fill" d="M68 78 L92 78 L100 135 L60 135 Z"/>
+      <!-- arms gripping side handles -->
+      <path class="body-fill" d="M64 90 L50 105 L58 110 L70 95 Z"/>
+      <path class="body-fill" d="M100 90 L114 105 L106 110 L94 95 Z"/>
+      <!-- thighs horizontal -->
+      <path class="body-fill" d="M100 138 L160 138 L160 152 L100 152 Z"/>
+      <!-- shins (slightly raised, NOT full extension - safer for knees) -->
+      <path class="body-fill" d="M158 138 L195 122 L200 132 L162 152 Z"/>
+      <!-- QUADS highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M100 140 L160 140 L160 150 L100 150 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== INCLINE DUMBBELL PRESS =====
+  'incline-db': `
+    <svg viewBox="0 0 300 220">
+      <!-- incline bench -->
+      <rect class="equipment" x="80" y="120" width="120" height="16" rx="3" transform="rotate(-25 140 128)"/>
+      <rect class="equipment-dark" x="85" y="155" width="6" height="40"/>
+      <rect class="equipment-dark" x="180" y="170" width="6" height="25"/>
+      <rect class="equipment" x="200" y="160" width="40" height="14" rx="3"/>
+      <!-- body reclined on incline -->
+      <ellipse class="body-fill" cx="90" cy="85" rx="13" ry="15"/>
+      <path class="hair" d="M77 75 Q80 67 90 67 Q103 67 103 81 L103 88 Q93 77 80 83 Z"/>
+      <!-- torso reclined -->
+      <path class="body-fill" d="M95 100 L110 95 L165 130 L155 145 L100 130 Z"/>
+      <!-- arms holding dumbbells pressed up -->
+      <path class="body-fill" d="M105 105 L100 70 L112 70 L118 105 Z"/>
+      <path class="body-fill" d="M140 115 L150 80 L162 82 L155 115 Z"/>
+      <!-- dumbbells -->
+      <rect class="equipment" x="98" y="55" width="16" height="14" rx="2"/>
+      <rect class="equipment" x="148" y="65" width="16" height="14" rx="2"/>
+      <!-- legs -->
+      <path class="body-fill" d="M155 145 L200 175 L208 185 L160 158 Z"/>
+      <!-- UPPER CHEST highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M105 108 L150 130 L150 142 L102 122 Z"/>
+      <!-- shoulders secondary -->
+      <ellipse class="muscle-secondary" cx="112" cy="100" rx="7" ry="9"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== HANGING KNEE RAISE (підйом колін у висі) =====
+  'knee-raise': `
+    <svg viewBox="0 0 300 220">
+      <!-- pull-up bar -->
+      <rect class="equipment-dark" x="30" y="20" width="240" height="10" rx="2"/>
+      <rect class="equipment-dark" x="30" y="0" width="10" height="22"/>
+      <rect class="equipment-dark" x="260" y="0" width="10" height="22"/>
+      <!-- body hanging with knees raised -->
+      <!-- hands gripping bar -->
+      <rect class="body-fill" x="138" y="22" width="8" height="10" rx="2"/>
+      <rect class="body-fill" x="154" y="22" width="8" height="10" rx="2"/>
+      <!-- arms straight up -->
+      <path class="body-fill" d="M135 32 L140 75 L150 75 L142 32 Z"/>
+      <path class="body-fill" d="M165 32 L160 75 L150 75 L158 32 Z"/>
+      <!-- head -->
+      <ellipse class="body-fill" cx="150" cy="80" rx="13" ry="14"/>
+      <path class="hair" d="M137 70 Q140 64 150 64 Q163 64 163 78 Q153 70 142 75 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M138 92 L162 92 L168 135 L132 135 Z"/>
+      <!-- thighs raised forward (knees up to chest level) -->
+      <path class="body-fill" d="M130 138 L165 142 L172 158 L132 155 Z"/>
+      <!-- shins hanging down from knees -->
+      <path class="body-fill" d="M165 152 L160 195 L172 198 L175 155 Z"/>
+      <path class="body-fill" d="M135 152 L130 195 L142 198 L145 155 Z"/>
+      <!-- ABS highlighted (PRIMARY, especially lower) -->
+      <path class="muscle-primary" d="M138 100 L162 100 L165 135 L135 135 Z"/>
+      <line x1="150" y1="100" x2="150" y2="135" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <line x1="138" y1="115" x2="162" y2="115" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <line x1="138" y1="125" x2="162" y2="125" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <!-- hip flexors (secondary) -->
+      <path class="muscle-secondary" d="M132 138 L168 142 L168 152 L132 148 Z"/>
+    </svg>
+  `,
+
+  // ===== CABLE CRUNCH (скручування на блоці) =====
+  'cable-crunch': `
+    <svg viewBox="0 0 300 220">
+      <!-- cable from top -->
+      <line x1="150" y1="10" x2="150" y2="60" stroke="#3a2832" stroke-width="2"/>
+      <!-- rope handle (held behind head) -->
+      <path d="M145 60 Q145 75 140 88" stroke="#9a7e8a" stroke-width="3" fill="none"/>
+      <path d="M155 60 Q155 75 160 88" stroke="#9a7e8a" stroke-width="3" fill="none"/>
+      <!-- body kneeling, bent forward (crunching down) -->
+      <!-- head bent down -->
+      <ellipse class="body-fill" cx="150" cy="105" rx="13" ry="14"/>
+      <path class="hair" d="M137 95 Q140 87 150 87 Q163 87 163 101 Q153 92 142 98 Z"/>
+      <!-- arms behind head holding rope -->
+      <path class="body-fill" d="M138 100 L130 78 L140 75 L150 95 Z"/>
+      <path class="body-fill" d="M162 100 L170 78 L160 75 L150 95 Z"/>
+      <!-- torso crunched forward -->
+      <path class="body-fill" d="M138 115 L162 115 L172 150 L128 150 Z"/>
+      <!-- knees down (kneeling position) -->
+      <path class="body-fill" d="M128 150 L120 195 L145 195 L148 158 Z"/>
+      <path class="body-fill" d="M172 150 L180 195 L155 195 L152 158 Z"/>
+      <!-- ABS highlighted (PRIMARY, compressed/contracted) -->
+      <path class="muscle-primary" d="M138 118 L162 118 L168 148 L132 148 Z"/>
+      <line x1="150" y1="118" x2="150" y2="148" stroke="#0f0a0c" stroke-width="1" opacity=".4"/>
+      <line x1="138" y1="128" x2="162" y2="128" stroke="#0f0a0c" stroke-width="1" opacity=".4"/>
+      <line x1="138" y1="138" x2="162" y2="138" stroke="#0f0a0c" stroke-width="1" opacity=".4"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== STRETCH / COOLDOWN =====
+  'stretch': `
+    <svg viewBox="0 0 300 220">
+      <!-- mat -->
+      <rect class="equipment" x="40" y="170" width="220" height="14" rx="3"/>
+      <!-- body seated, reaching for toes -->
+      <!-- head bent forward -->
+      <ellipse class="body-fill" cx="100" cy="100" rx="13" ry="14"/>
+      <path class="hair" d="M87 90 Q90 82 100 82 Q113 82 113 96 Q103 86 92 92 Z"/>
+      <!-- torso bent forward -->
+      <path class="body-fill" d="M108 110 L120 105 L185 145 L175 158 L98 130 Z"/>
+      <!-- arms reaching forward -->
+      <path class="body-fill" d="M115 115 L195 145 L195 158 L110 128 Z"/>
+      <!-- legs straight forward on mat -->
+      <path class="body-fill" d="M170 148 L260 168 L260 178 L170 162 Z"/>
+      <!-- HAMSTRINGS gentle highlight (being stretched) -->
+      <path class="muscle-primary" d="M180 152 L255 170 L255 178 L180 162 Z" opacity=".7"/>
+      <!-- lower back stretched -->
+      <path class="muscle-secondary" d="M118 115 L135 122 L145 145 L125 138 Z"/>
+      <!-- decorative element - calm vibe -->
+      <text x="220" y="60" fill="#f4a8c3" font-family="Fraunces" font-size="18" font-style="italic" opacity=".5">~</text>
+      <text x="240" y="80" fill="#f4a8c3" font-family="Fraunces" font-size="14" font-style="italic" opacity=".4">~</text>
+    </svg>
+  `,
+
+  // ===== MODIFIED BURPEE (без стрибка - safe for knees) =====
+  // 3 phases shown: stand -> plank -> stand back up
+  'burpee-mod': `
+    <svg viewBox="0 0 300 220">
+      <!-- Phase 1: standing -->
+      <g opacity=".4">
+        <ellipse class="body-fill" cx="50" cy="50" rx="10" ry="11"/>
+        <path class="hair" d="M40 42 Q42 36 50 36 Q60 36 60 47 Q53 40 44 44 Z"/>
+        <path class="body-fill" d="M42 60 L58 60 L62 110 L38 110 Z"/>
+        <path class="body-fill" d="M40 70 L33 105 L40 107 L46 72 Z"/>
+        <path class="body-fill" d="M60 70 L67 105 L60 107 L54 72 Z"/>
+        <path class="body-fill" d="M40 113 L42 180 L50 180 L50 115 Z"/>
+        <path class="body-fill" d="M60 113 L58 180 L50 180 L50 115 Z"/>
+      </g>
+      <!-- arrow -->
+      <text x="78" y="95" fill="#e85d8a" font-size="18" font-weight="700">→</text>
+      <!-- Phase 2: plank position -->
+      <g>
+        <ellipse class="body-fill" cx="115" cy="130" rx="10" ry="11"/>
+        <path class="hair" d="M105 122 Q107 116 115 116 Q125 116 125 127 Q118 120 109 124 Z"/>
+        <path class="body-fill" d="M122 122 L195 132 L195 148 L122 142 Z"/>
+        <path class="body-fill" d="M115 135 L108 165 L118 165 L122 140 Z"/>
+        <path class="body-fill" d="M195 132 L230 145 L230 155 L195 142 Z"/>
+        <path class="body-fill" d="M225 145 L255 155 L255 165 L225 155 Z"/>
+        <!-- core working (PRIMARY) -->
+        <path class="muscle-primary" d="M130 132 L185 138 L185 148 L130 145 Z" opacity=".85"/>
+      </g>
+      <!-- arrow -->
+      <text x="260" y="135" fill="#e85d8a" font-size="18" font-weight="700">↑</text>
+      <!-- "NO JUMP" indicator -->
+      <text x="150" y="195" fill="#7ec99f" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">⚠ БЕЗ СТРИБКА · СТУПАЙ НОГАМИ</text>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="183" x2="285" y2="183"/>
+    </svg>
+  `,
+
+  // ===== MOUNTAIN CLIMBERS (альпініст) =====
+  'mountain-climber': `
+    <svg viewBox="0 0 300 220">
+      <!-- body in plank with one knee pulled forward -->
+      <ellipse class="body-fill" cx="60" cy="115" rx="13" ry="14"/>
+      <path class="hair" d="M47 107 Q50 99 60 99 Q73 99 73 113 Q63 105 52 110 Z"/>
+      <!-- arms on ground -->
+      <rect class="body-fill" x="38" y="128" width="50" height="12" rx="4"/>
+      <path class="body-fill" d="M62 120 L56 135 L74 135 L74 120 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M74 112 L165 118 L165 138 L74 135 Z"/>
+      <!-- hips -->
+      <path class="body-fill" d="M165 116 L195 122 L195 140 L165 137 Z"/>
+      <!-- one leg back, one knee pulled forward toward chest -->
+      <!-- back leg -->
+      <path class="body-fill" d="M190 124 L255 140 L255 150 L190 138 Z"/>
+      <path class="body-fill" d="M250 145 L270 155 L270 162 L250 155 Z"/>
+      <!-- front leg (knee bent up to chest) -->
+      <path class="body-fill" d="M170 130 L130 90 L138 88 L172 130 Z"/>
+      <path class="body-fill" d="M125 95 L120 130 L132 130 L138 95 Z"/>
+      <!-- CORE PRIMARY -->
+      <path class="muscle-primary" d="M85 118 L160 124 L160 138 L85 135 Z"/>
+      <line x1="120" y1="121" x2="120" y2="136" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <!-- hip flexor (secondary) -->
+      <path class="muscle-secondary" d="M155 122 L130 100 L138 95 L165 120 Z" opacity=".5"/>
+      <!-- speed lines -->
+      <line x1="270" y1="135" x2="285" y2="135" stroke="#e85d8a" stroke-width="2" opacity=".5"/>
+      <line x1="275" y1="145" x2="285" y2="145" stroke="#e85d8a" stroke-width="2" opacity=".5"/>
+      <line x1="270" y1="155" x2="285" y2="155" stroke="#e85d8a" stroke-width="2" opacity=".5"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="175" x2="285" y2="175"/>
+    </svg>
+  `,
+
+  // ===== HIGH KNEES (високий крок з підйомом колін) =====
+  'high-knees': `
+    <svg viewBox="0 0 300 220">
+      <!-- body standing with one knee raised high -->
+      <ellipse class="body-fill" cx="150" cy="40" rx="13" ry="15"/>
+      <path class="hair" d="M137 30 Q140 22 150 22 Q163 22 163 36 L163 43 Q154 32 142 38 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M138 53 L162 53 L168 115 L132 115 Z"/>
+      <!-- arms (one up, one down — running motion) -->
+      <path class="body-fill" d="M135 60 L120 30 L128 25 L142 58 Z"/>
+      <path class="body-fill" d="M165 60 L180 95 L172 100 L158 62 Z"/>
+      <!-- standing leg -->
+      <path class="body-fill" d="M138 118 L140 195 L150 195 L150 120 Z"/>
+      <!-- raised leg - knee at hip level -->
+      <path class="body-fill" d="M162 118 L195 110 L198 125 L165 130 Z"/>
+      <!-- shin going down from raised knee -->
+      <path class="body-fill" d="M192 120 L188 165 L200 165 L205 120 Z"/>
+      <!-- CORE highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M138 65 L162 65 L165 115 L135 115 Z" opacity=".8"/>
+      <!-- hip flexor on raised leg (PRIMARY) -->
+      <path class="muscle-primary" d="M155 118 L195 110 L198 122 L160 130 Z"/>
+      <!-- speed lines around -->
+      <line x1="100" y1="80" x2="120" y2="80" stroke="#e85d8a" stroke-width="2" opacity=".4"/>
+      <line x1="105" y1="90" x2="120" y2="90" stroke="#e85d8a" stroke-width="2" opacity=".4"/>
+      <line x1="220" y1="120" x2="240" y2="120" stroke="#e85d8a" stroke-width="2" opacity=".4"/>
+      <line x1="225" y1="130" x2="240" y2="130" stroke="#e85d8a" stroke-width="2" opacity=".4"/>
+      <!-- safety note -->
+      <text x="150" y="210" fill="#7ec99f" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="middle">БЕЗ ВІДРИВУ ВІД ЗЕМЛІ</text>
+    </svg>
+  `,
+
+  // ===== SHADOW BOXING (бокс в повітря) =====
+  'shadow-box': `
+    <svg viewBox="0 0 300 220">
+      <!-- body in boxing stance, one fist out -->
+      <ellipse class="body-fill" cx="120" cy="50" rx="13" ry="15"/>
+      <path class="hair" d="M107 40 Q110 32 120 32 Q133 32 133 46 L133 53 Q124 42 112 48 Z"/>
+      <!-- torso slightly turned -->
+      <path class="body-fill" d="M108 63 L132 63 L142 130 L100 130 Z"/>
+      <!-- back arm (guard) -->
+      <path class="body-fill" d="M105 75 L98 95 L108 95 L115 80 Z"/>
+      <!-- fist arm extended forward (punching) -->
+      <path class="body-fill" d="M135 75 L210 85 L210 100 L138 92 Z"/>
+      <!-- fist -->
+      <circle class="body-fill" cx="215" cy="92" r="9"/>
+      <!-- impact lines -->
+      <line x1="225" y1="80" x2="240" y2="75" stroke="#e85d8a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="230" y1="92" x2="248" y2="92" stroke="#e85d8a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="225" y1="105" x2="240" y2="110" stroke="#e85d8a" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- legs in stance (slight bend, wide) -->
+      <path class="body-fill" d="M104 133 L92 195 L107 195 L114 138 Z"/>
+      <path class="body-fill" d="M138 133 L150 195 L135 195 L128 138 Z"/>
+      <!-- CORE (PRIMARY for rotation) -->
+      <path class="muscle-primary" d="M108 75 L132 75 L138 125 L102 125 Z" opacity=".75"/>
+      <!-- shoulder of punching arm (secondary) -->
+      <ellipse class="muscle-secondary" cx="138" cy="72" rx="8" ry="9"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== PLANK SHOULDER TAPS =====
+  'plank-tap': `
+    <svg viewBox="0 0 300 220">
+      <!-- body in plank, one hand reaching to opposite shoulder -->
+      <ellipse class="body-fill" cx="55" cy="125" rx="13" ry="14"/>
+      <path class="hair" d="M42 117 Q45 109 55 109 Q67 109 67 122 Q58 113 47 118 Z"/>
+      <!-- one arm on ground (support) -->
+      <path class="body-fill" d="M58 130 L52 165 L72 165 L72 130 Z"/>
+      <!-- other hand reaching to shoulder -->
+      <path class="body-fill" d="M85 122 L110 115 L115 125 L95 130 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M70 118 L160 125 L160 145 L70 142 Z"/>
+      <!-- hips -->
+      <path class="body-fill" d="M160 122 L195 128 L195 148 L160 144 Z"/>
+      <!-- legs back -->
+      <path class="body-fill" d="M190 130 L260 145 L260 156 L190 144 Z"/>
+      <path class="body-fill" d="M255 150 L275 155 L275 165 L255 158 Z"/>
+      <!-- CORE PRIMARY (anti-rotation work) -->
+      <path class="muscle-primary" d="M80 122 L155 130 L155 145 L80 142 Z"/>
+      <line x1="115" y1="123" x2="115" y2="143" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <line x1="90" y1="135" x2="150" y2="138" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <!-- obliques (secondary, working from rotation) -->
+      <path class="muscle-secondary" d="M155 125 L195 132 L195 145 L155 142 Z" opacity=".6"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="180" x2="285" y2="180"/>
+    </svg>
+  `,
+
+  // ===== SIDE-TO-SIDE STEPS (переступання) =====
+  'side-step': `
+    <svg viewBox="0 0 300 220">
+      <!-- line on ground -->
+      <line x1="150" y1="180" x2="150" y2="200" stroke="#e85d8a" stroke-width="3" opacity=".5"/>
+      <text x="150" y="215" fill="#e85d8a" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" opacity=".7">лінія</text>
+      <!-- body in mid-side-step pose -->
+      <ellipse class="body-fill" cx="150" cy="50" rx="13" ry="15"/>
+      <path class="hair" d="M137 40 Q140 32 150 32 Q163 32 163 46 L163 53 Q154 42 142 48 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M138 63 L162 63 L170 130 L130 130 Z"/>
+      <!-- arms bent at elbows (active stance) -->
+      <path class="body-fill" d="M133 75 L118 95 L128 100 L143 80 Z"/>
+      <path class="body-fill" d="M167 75 L182 95 L172 100 L157 80 Z"/>
+      <!-- legs spread, one on each side of imaginary line -->
+      <path class="body-fill" d="M132 133 L98 175 L110 180 L142 138 Z"/>
+      <path class="body-fill" d="M168 133 L202 175 L190 180 L158 138 Z"/>
+      <!-- arrows showing motion -->
+      <text x="80" y="160" fill="#e85d8a" font-size="20" font-weight="700">←</text>
+      <text x="210" y="160" fill="#e85d8a" font-size="20" font-weight="700">→</text>
+      <!-- CALVES + glutes -->
+      <path class="muscle-primary" d="M138 78 L162 78 L168 125 L132 125 Z" opacity=".7"/>
+      <ellipse class="muscle-secondary" cx="120" cy="135" rx="8" ry="5"/>
+      <ellipse class="muscle-secondary" cx="180" cy="135" rx="8" ry="5"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== GLUTE BRIDGE BODYWEIGHT =====
+  'glute-bridge-bw': `
+    <svg viewBox="0 0 300 220">
+      <!-- body lying on back, hips raised -->
+      <!-- head on ground -->
+      <ellipse class="body-fill" cx="60" cy="135" rx="13" ry="13"/>
+      <path class="hair" d="M47 127 Q50 121 60 121 Q73 121 73 132 Q63 124 52 128 Z"/>
+      <!-- arms on ground beside -->
+      <rect class="body-fill" x="50" y="148" width="40" height="12" rx="4"/>
+      <!-- torso slanted up from ground -->
+      <path class="body-fill" d="M73 130 L150 110 L155 125 L75 145 Z"/>
+      <!-- HIPS RAISED (PRIMARY GLUTE work) -->
+      <path class="muscle-primary" d="M145 100 L185 95 L185 120 L150 125 Z"/>
+      <!-- thighs going down to feet -->
+      <path class="body-fill" d="M180 110 L215 145 L225 145 L195 105 Z"/>
+      <!-- shins vertical -->
+      <path class="body-fill" d="M210 145 L210 195 L222 195 L222 145 Z"/>
+      <!-- HAMSTRINGS (secondary) -->
+      <path class="muscle-secondary" d="M180 115 L210 145 L218 145 L188 110 Z" opacity=".6"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== JUMPING JACKS LITE (без вистрибувань - крок) =====
+  'jacks-lite': `
+    <svg viewBox="0 0 300 220">
+      <!-- two phases shown -->
+      <!-- Phase 1: feet together, arms down -->
+      <g opacity=".4">
+        <ellipse class="body-fill" cx="80" cy="55" rx="10" ry="11"/>
+        <path class="hair" d="M70 47 Q72 41 80 41 Q90 41 90 52 Q83 45 74 49 Z"/>
+        <path class="body-fill" d="M72 65 L88 65 L92 130 L68 130 Z"/>
+        <path class="body-fill" d="M70 72 L65 130 L72 130 L76 75 Z"/>
+        <path class="body-fill" d="M90 72 L95 130 L88 130 L84 75 Z"/>
+        <path class="body-fill" d="M72 133 L75 195 L82 195 L80 135 Z"/>
+        <path class="body-fill" d="M88 133 L85 195 L78 195 L80 135 Z"/>
+      </g>
+      <!-- arrow -->
+      <text x="115" y="120" fill="#e85d8a" font-size="22" font-weight="700">⇄</text>
+      <!-- Phase 2: arms up, legs spread -->
+      <g>
+        <ellipse class="body-fill" cx="200" cy="55" rx="13" ry="15"/>
+        <path class="hair" d="M187 45 Q190 37 200 37 Q213 37 213 51 L213 58 Q204 47 192 53 Z"/>
+        <path class="body-fill" d="M188 68 L212 68 L218 130 L182 130 Z"/>
+        <!-- arms raised up -->
+        <path class="body-fill" d="M183 75 L165 30 L175 25 L193 75 Z"/>
+        <path class="body-fill" d="M217 75 L235 30 L225 25 L207 75 Z"/>
+        <!-- legs spread -->
+        <path class="body-fill" d="M185 133 L155 195 L168 195 L195 138 Z"/>
+        <path class="body-fill" d="M215 133 L245 195 L232 195 L205 138 Z"/>
+      </g>
+      <!-- "STEP, NO JUMP" -->
+      <text x="150" y="215" fill="#7ec99f" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">КРОК, БЕЗ СТРИБКА</text>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== SQUAT-TO-PRESS BODYWEIGHT =====
+  'squat-press-bw': `
+    <svg viewBox="0 0 300 220">
+      <!-- body in mid-squat with arms up -->
+      <ellipse class="body-fill" cx="150" cy="48" rx="13" ry="15"/>
+      <path class="hair" d="M137 38 Q140 30 150 30 Q163 30 163 44 L163 51 Q154 40 142 46 Z"/>
+      <!-- torso slightly forward -->
+      <path class="body-fill" d="M138 61 L162 61 L172 120 L128 120 Z"/>
+      <!-- arms raised overhead -->
+      <path class="body-fill" d="M133 70 L120 25 L130 22 L143 68 Z"/>
+      <path class="body-fill" d="M167 70 L180 25 L170 22 L157 68 Z"/>
+      <!-- thighs (partial squat - 60-70 degrees, not deep) -->
+      <path class="body-fill" d="M128 122 L102 170 L120 175 L142 130 Z"/>
+      <path class="body-fill" d="M172 122 L198 170 L180 175 L158 130 Z"/>
+      <!-- shins -->
+      <path class="body-fill" d="M102 170 L100 195 L120 195 L120 175 Z"/>
+      <path class="body-fill" d="M198 170 L200 195 L180 195 L180 175 Z"/>
+      <!-- GLUTES + QUADS primary -->
+      <path class="muscle-primary" d="M128 125 L142 130 L138 165 L120 165 Z"/>
+      <path class="muscle-primary" d="M172 125 L158 130 L162 165 L180 165 Z"/>
+      <!-- shoulders secondary (from press) -->
+      <ellipse class="muscle-secondary" cx="130" cy="65" rx="7" ry="9"/>
+      <ellipse class="muscle-secondary" cx="170" cy="65" rx="7" ry="9"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== BIRD DOG =====
+  'bird-dog': `
+    <svg viewBox="0 0 300 220">
+      <!-- body on all fours, opposite arm and leg extended -->
+      <ellipse class="body-fill" cx="65" cy="120" rx="13" ry="14"/>
+      <path class="hair" d="M52 112 Q55 104 65 104 Q77 104 77 117 Q68 109 57 114 Z"/>
+      <!-- supporting hand on ground -->
+      <path class="body-fill" d="M72 130 L60 160 L72 160 L80 132 Z"/>
+      <!-- extended arm forward -->
+      <path class="body-fill" d="M68 115 L25 95 L25 105 L70 122 Z"/>
+      <!-- torso (horizontal back) -->
+      <path class="body-fill" d="M80 118 L170 122 L170 142 L80 138 Z"/>
+      <!-- supporting knee -->
+      <path class="body-fill" d="M150 138 L155 175 L168 175 L165 140 Z"/>
+      <!-- extended leg back -->
+      <path class="body-fill" d="M170 128 L240 138 L240 150 L172 142 Z"/>
+      <!-- foot -->
+      <path class="body-fill" d="M235 142 L260 145 L260 153 L235 150 Z"/>
+      <!-- CORE primary -->
+      <path class="muscle-primary" d="M90 122 L165 128 L165 140 L90 138 Z"/>
+      <!-- glute on extended leg (PRIMARY) -->
+      <ellipse class="muscle-primary" cx="178" cy="130" rx="10" ry="7"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="185" x2="285" y2="185"/>
+    </svg>
+  `,
+
+  // ===== SUMO ROMANIAN DEADLIFT (сумо-румунська тяга) =====
+  'sumo-rdl': `
+    <svg viewBox="0 0 300 220">
+      <!-- body bent forward, wide stance -->
+      <ellipse class="body-fill" cx="150" cy="55" rx="14" ry="17"/>
+      <path class="hair" d="M137 45 Q140 37 150 37 Q165 37 165 51 L165 57 Q155 45 142 51 Z"/>
+      <path class="body-fill" d="M142 70 L158 70 L173 105 L168 125 L132 125 L127 105 Z"/>
+      <!-- arms holding dumbbell between legs -->
+      <path class="body-fill" d="M132 100 L138 145 L146 145 L140 105 Z"/>
+      <path class="body-fill" d="M168 100 L162 145 L154 145 L160 105 Z"/>
+      <!-- dumbbell -->
+      <rect class="equipment" x="138" y="145" width="24" height="14" rx="2"/>
+      <rect class="equipment-dark" x="130" y="147" width="9" height="10" rx="1"/>
+      <rect class="equipment-dark" x="161" y="147" width="9" height="10" rx="1"/>
+      <!-- wide stance legs (sumo) -->
+      <path class="body-fill" d="M125 125 L90 195 L108 197 L138 130 Z"/>
+      <path class="body-fill" d="M175 125 L210 195 L192 197 L162 130 Z"/>
+      <!-- INNER THIGH + GLUTES highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M130 130 L138 130 L120 195 L108 195 Z"/>
+      <path class="muscle-primary" d="M170 130 L162 130 L180 195 L192 195 Z"/>
+      <!-- glutes (PRIMARY) -->
+      <path class="muscle-primary" d="M125 108 Q150 102 175 108 Q178 122 172 130 Q150 128 128 130 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== HIP THRUST MACHINE (тренажер для ягодичного мосту) =====
+  'hip-thrust-machine': `
+    <svg viewBox="0 0 300 220">
+      <!-- machine: back pad upright -->
+      <rect class="equipment-dark" x="40" y="80" width="14" height="80" rx="2"/>
+      <rect class="equipment" x="54" y="100" width="50" height="14" rx="2"/>
+      <!-- weight stack hint -->
+      <rect class="equipment-dark" x="270" y="60" width="20" height="130" rx="2"/>
+      <line x1="280" y1="65" x2="280" y2="180" stroke="#5a4550" stroke-width="3"/>
+      <!-- foot platform -->
+      <rect class="equipment" x="220" y="170" width="50" height="14" rx="2"/>
+      <!-- pad over hips -->
+      <rect class="equipment" x="150" y="85" width="50" height="12" rx="4"/>
+      <!-- body lying back with hips raised -->
+      <!-- head/shoulders on back pad -->
+      <ellipse class="body-fill" cx="62" cy="92" rx="13" ry="14"/>
+      <path class="hair" d="M49 84 Q52 76 62 76 Q74 76 74 89 Q64 81 53 86 Z"/>
+      <!-- torso angled up -->
+      <path class="body-fill" d="M75 102 L145 100 L150 115 L80 118 Z"/>
+      <!-- HIPS RAISED (under the pad) -->
+      <path class="muscle-primary" d="M145 95 L195 95 L195 115 L150 118 Z"/>
+      <!-- thighs going to platform -->
+      <path class="body-fill" d="M190 100 L240 165 L250 165 L200 95 Z"/>
+      <!-- shins -->
+      <path class="body-fill" d="M232 165 L232 184 L250 184 L250 165 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== SINGLE-LEG HIP THRUST =====
+  'single-leg-hip-thrust': `
+    <svg viewBox="0 0 300 220">
+      <!-- bench -->
+      <rect class="equipment" x="20" y="100" width="80" height="20" rx="2"/>
+      <rect class="equipment-dark" x="22" y="120" width="6" height="50"/>
+      <rect class="equipment-dark" x="92" y="120" width="6" height="50"/>
+      <!-- body with one leg up, one leg down -->
+      <!-- head on bench -->
+      <ellipse class="body-fill" cx="55" cy="90" rx="14" ry="15"/>
+      <path class="hair" d="M42 80 Q45 72 55 72 Q68 72 70 86 Q60 78 50 82 Z"/>
+      <!-- shoulders -->
+      <path class="body-fill" d="M65 95 L80 100 L80 115 L60 110 Z"/>
+      <!-- torso -->
+      <path class="body-fill" d="M75 105 Q95 102 120 100 L160 95 Q180 95 195 100 L195 130 Q175 130 155 132 L120 135 Q95 132 75 130 Z"/>
+      <!-- glutes (PRIMARY) -->
+      <path class="muscle-primary" d="M170 90 Q195 85 215 95 Q220 110 215 125 Q195 135 170 130 Z"/>
+      <!-- working leg (planted) -->
+      <path class="body-fill" d="M215 105 L250 110 L260 165 L240 168 L210 140 Z"/>
+      <path class="body-fill" d="M250 165 L260 195 L240 195 L230 175 Z"/>
+      <!-- other leg raised straight in air -->
+      <path class="body-fill" d="M200 100 L280 50 L285 60 L205 110 Z"/>
+      <!-- mark single-leg -->
+      <text x="280" y="45" fill="#e85d8a" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="end">1 нога</text>
+      <!-- ground line -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== CABLE PULL-THROUGH =====
+  'pull-through': `
+    <svg viewBox="0 0 300 220">
+      <!-- cable machine at floor level -->
+      <rect class="equipment-dark" x="225" y="170" width="50" height="30" rx="2"/>
+      <!-- cable from low pulley -->
+      <line x1="230" y1="178" x2="170" y2="155" stroke="#7a6470" stroke-width="2"/>
+      <!-- handle between legs -->
+      <rect class="equipment" x="160" y="148" width="14" height="14" rx="2"/>
+      <!-- body bent forward, facing AWAY from machine, holding cable between legs -->
+      <!-- head bent down -->
+      <ellipse class="body-fill" cx="100" cy="80" rx="13" ry="15"/>
+      <path class="hair" d="M87 70 Q90 62 100 62 Q113 62 113 76 Q103 67 91 72 Z"/>
+      <!-- torso bent forward (hip hinge) -->
+      <path class="body-fill" d="M108 92 L122 88 L165 130 L155 145 L100 110 Z"/>
+      <!-- arms reaching back between legs to handle -->
+      <path class="body-fill" d="M120 110 L160 145 L160 155 L115 120 Z"/>
+      <!-- legs slightly bent -->
+      <path class="body-fill" d="M95 130 L100 195 L112 195 L115 135 Z"/>
+      <path class="body-fill" d="M125 130 L130 195 L142 195 L138 135 Z"/>
+      <!-- GLUTES highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M95 110 Q120 105 145 115 Q150 130 145 142 Q120 135 95 138 Z"/>
+      <!-- hamstrings (secondary) -->
+      <path class="muscle-secondary" d="M100 132 L113 132 L115 195 L100 195 Z"/>
+      <path class="muscle-secondary" d="M127 132 L140 132 L138 195 L127 195 Z"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== GOBLET SQUAT (присід з гантелею до грудей) =====
+  'goblet-squat': `
+    <svg viewBox="0 0 300 220">
+      <!-- body in goblet squat - partial squat, holding dumbbell at chest -->
+      <ellipse class="body-fill" cx="150" cy="50" rx="13" ry="15"/>
+      <path class="hair" d="M137 40 Q140 32 150 32 Q163 32 163 46 L163 53 Q154 42 142 48 Z"/>
+      <!-- torso upright (key for goblet) -->
+      <path class="body-fill" d="M138 63 L162 63 L168 120 L132 120 Z"/>
+      <!-- arms holding dumbbell at chest -->
+      <path class="body-fill" d="M135 73 L142 90 L158 90 L165 73 Z"/>
+      <!-- dumbbell at chest -->
+      <rect class="equipment" x="142" y="85" width="16" height="20" rx="3"/>
+      <rect class="equipment-dark" x="138" y="90" width="6" height="10" rx="1"/>
+      <rect class="equipment-dark" x="156" y="90" width="6" height="10" rx="1"/>
+      <!-- thighs bent (partial squat, ~70-80 degrees) -->
+      <path class="body-fill" d="M128 122 L98 168 L118 173 L142 130 Z"/>
+      <path class="body-fill" d="M172 122 L202 168 L182 173 L158 130 Z"/>
+      <!-- shins -->
+      <path class="body-fill" d="M100 168 L98 195 L122 195 L122 173 Z"/>
+      <path class="body-fill" d="M200 168 L202 195 L178 195 L178 173 Z"/>
+      <!-- QUADS + GLUTES highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M128 130 L142 132 L130 165 L113 165 Z"/>
+      <path class="muscle-primary" d="M172 130 L158 132 L170 165 L187 165 Z"/>
+      <!-- depth indicator -->
+      <text x="280" y="160" fill="#7ec99f" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="end">до 70-80°</text>
+      <text x="280" y="172" fill="#7ec99f" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="end">НЕ ГЛИБОКО</text>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== DB BENCH PRESS (жим гантелей лежачи) =====
+  'db-bench': `
+    <svg viewBox="0 0 300 220">
+      <!-- bench horizontal -->
+      <rect class="equipment" x="50" y="125" width="180" height="14" rx="2"/>
+      <rect class="equipment-dark" x="55" y="139" width="6" height="40"/>
+      <rect class="equipment-dark" x="220" y="139" width="6" height="40"/>
+      <!-- body lying on back -->
+      <ellipse class="body-fill" cx="75" cy="115" rx="13" ry="13"/>
+      <path class="hair" d="M62 107 Q65 101 75 101 Q88 101 88 112 Q78 103 67 108 Z"/>
+      <!-- torso on bench -->
+      <path class="body-fill" d="M88 110 L165 108 L165 130 L88 130 Z"/>
+      <!-- arms pressing UP (vertical) -->
+      <path class="body-fill" d="M100 112 L92 70 L102 68 L108 110 Z"/>
+      <path class="body-fill" d="M150 112 L142 70 L152 68 L158 110 Z"/>
+      <!-- dumbbells in hands (above chest) -->
+      <rect class="equipment" x="88" y="60" width="20" height="14" rx="2"/>
+      <rect class="equipment-dark" x="94" y="52" width="8" height="30" rx="2"/>
+      <rect class="equipment" x="138" y="60" width="20" height="14" rx="2"/>
+      <rect class="equipment-dark" x="144" y="52" width="8" height="30" rx="2"/>
+      <!-- hips/legs -->
+      <path class="body-fill" d="M165 108 L195 108 L195 130 L165 130 Z"/>
+      <!-- thighs hanging off bench -->
+      <path class="body-fill" d="M190 115 L235 165 L245 165 L200 110 Z"/>
+      <!-- shins -->
+      <path class="body-fill" d="M232 165 L232 195 L250 195 L250 165 Z"/>
+      <!-- CHEST highlighted (PRIMARY) -->
+      <path class="muscle-primary" d="M95 110 L155 110 L155 128 L95 128 Z"/>
+      <line x1="125" y1="110" x2="125" y2="128" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <!-- shoulders secondary -->
+      <ellipse class="muscle-secondary" cx="98" cy="112" rx="5" ry="6"/>
+      <ellipse class="muscle-secondary" cx="152" cy="112" rx="5" ry="6"/>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="200" x2="285" y2="200"/>
+    </svg>
+  `,
+
+  // ===== PALLOF PRESS (антиротація на блоці) =====
+  'pallof-press': `
+    <svg viewBox="0 0 300 220">
+      <!-- cable machine on side -->
+      <rect class="equipment-dark" x="245" y="80" width="20" height="100" rx="2"/>
+      <!-- cable horizontal -->
+      <line x1="250" y1="115" x2="190" y2="115" stroke="#7a6470" stroke-width="2"/>
+      <!-- handle in hands extended forward -->
+      <rect class="equipment" x="180" y="108" width="14" height="14" rx="2"/>
+      <!-- body standing SIDEWAYS to machine, holding handle pressed out from chest -->
+      <ellipse class="body-fill" cx="100" cy="55" rx="13" ry="15"/>
+      <path class="hair" d="M87 45 Q90 37 100 37 Q113 37 113 51 L113 58 Q104 47 92 53 Z"/>
+      <!-- torso facing forward (perpendicular to cable) -->
+      <path class="body-fill" d="M88 68 L112 68 L120 135 L80 135 Z"/>
+      <!-- both arms together extended OUT to the side (toward machine), holding handle -->
+      <path class="body-fill" d="M115 95 L180 110 L180 120 L115 105 Z"/>
+      <!-- legs in athletic stance -->
+      <path class="body-fill" d="M88 138 L92 195 L104 195 L102 142 Z"/>
+      <path class="body-fill" d="M116 138 L112 195 L100 195 L98 142 Z"/>
+      <!-- OBLIQUES highlighted (PRIMARY - antirotation work) -->
+      <path class="muscle-primary" d="M105 80 L120 80 L122 130 L102 130 Z" opacity=".85"/>
+      <!-- transverse abdominis hint -->
+      <path class="muscle-secondary" d="M88 95 L105 95 L107 125 L86 125 Z" opacity=".5"/>
+      <!-- arrow indicating resistance pull -->
+      <path d="M195 100 L210 100 L210 90 L225 105 L210 120 L210 110 L195 110 Z" fill="#e85d8a" opacity=".6"/>
+      <text x="220" y="85" fill="#e85d8a" font-family="JetBrains Mono" font-size="8" font-weight="700">тягне</text>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="205" x2="285" y2="205"/>
+    </svg>
+  `,
+
+  // ===== DEAD BUG (мертвий жук) =====
+  'dead-bug': `
+    <svg viewBox="0 0 300 220">
+      <!-- body lying on back, opposite arm and leg extended -->
+      <!-- head on ground -->
+      <ellipse class="body-fill" cx="60" cy="130" rx="13" ry="13"/>
+      <path class="hair" d="M47 122 Q50 116 60 116 Q73 116 73 127 Q63 119 52 124 Z"/>
+      <!-- torso on ground -->
+      <path class="body-fill" d="M73 125 L150 125 L150 145 L73 145 Z"/>
+      <!-- one arm extended overhead (above head, on ground) -->
+      <path class="body-fill" d="M73 128 L25 125 L25 135 L73 138 Z"/>
+      <!-- other arm pointing UP (vertical, perpendicular to body) -->
+      <path class="body-fill" d="M145 130 L140 80 L152 80 L155 130 Z"/>
+      <!-- one leg extended out (parallel to ground) -->
+      <path class="body-fill" d="M150 138 L240 145 L240 155 L150 148 Z"/>
+      <!-- other leg bent up (knee over hip, shin parallel to ceiling) -->
+      <path class="body-fill" d="M150 125 L155 75 L168 75 L170 125 Z"/>
+      <!-- shin going right -->
+      <path class="body-fill" d="M155 75 L210 70 L210 80 L155 85 Z"/>
+      <!-- CORE highlighted (PRIMARY - the whole core working as anti-extension) -->
+      <path class="muscle-primary" d="M83 128 L145 128 L145 143 L83 143 Z"/>
+      <line x1="115" y1="128" x2="115" y2="143" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <line x1="83" y1="135" x2="145" y2="135" stroke="#0f0a0c" stroke-width="1" opacity=".3"/>
+      <!-- opposite limbs note -->
+      <text x="280" y="200" fill="#7ec99f" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="end">протилежні</text>
+      <text x="280" y="212" fill="#7ec99f" font-family="JetBrains Mono" font-size="8" font-weight="700" text-anchor="end">рука + нога</text>
+      <!-- ground -->
+      <line class="ground" x1="20" y1="155" x2="285" y2="155"/>
+    </svg>
+  `,
+
+};
+
+// ============================================================
+// PROGRAM DATA
+// ============================================================
+const DAYS = [
+  // ===================== DAY 1: НИЗ — фокус на сідниці (тазостегнові рухи) =====================
+  {
+    id:1, name:'Низ · Сідниці',
+    subtitle:'Тазостегнові рухи',
+    tag:'DAY 01 · MONDAY',
+    focus:'Без згинання колін під вагою. Працюємо тазостегнові рухи — головний м\'яз сідниці.',
+    type:'work', exCount:6, time:'~55', sets:18,
+    exercises:[
+      {
+        name:'Ягодичний міст у тренажері (Hip Thrust)',
+        target:'Великий сідничний (основний)',
+        sets:4, reps:'10–12', weight:'30–40 кг',
+        rest:'90 сек', restSec:90,
+        illustration:'hip-thrust-machine', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Лопатки на верхній подушці</strong>, ступні впевнено на платформі.'},
+          {type:'tip', text:'<strong>Підіймай таз до прямої лінії</strong> від колін до плечей. Не вище.'},
+          {type:'tip', text:'<strong>Стискай сідниці</strong> 1–2 секунди на вершині. Це КЛЮЧОВЕ.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Уяви, що між колінами тримаєш м\'яч — не дає коліням завалюватись всередину і вмикає сідниці на максимум.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Найкраща вправа для тебе — коліна стабільні, не згинаються під вагою. Сильні сідниці = автоматично здорові коліна.'},
+          {type:'pro', text:'<strong>ЯКЩО НЕМАЄ ТРЕНАЖЕРА:</strong> Роби з лавкою (плечі на лавці) + штангою на стегнах. Те ж саме.'}
+        ]
+      },
+      {
+        name:'Сумо-румунська тяга з гантелею',
+        target:'Сідничні · Задня поверхня · Внутрішня частина стегна',
+        sets:3, reps:'12', weight:'12–16 кг',
+        rest:'90 сек', restSec:90,
+        illustration:'sumo-rdl', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Ноги широко</strong>, носки розгорнуті на 30–45°. Гантеля між ногами в обох руках.'},
+          {type:'tip', text:'<strong>Коліна злегка зігнуті</strong> і НЕ рухаються весь підхід.'},
+          {type:'tip', text:'<strong>Таз йде назад</strong>, спина пряма, гантеля ковзає вниз посередині між ногами.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Сумо-стійка активно вмикає внутрішню частину стегна (привідні м\'язи) — це згладжує "вушка" по боках стегон.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Тут коліно не згинається — це тазостегновий рух. Безпечно при будь-яких проблемах з колінами.'}
+        ]
+      },
+      {
+        name:'Відведення ноги назад на блоці',
+        target:'Великий сідничний (ізоляція)',
+        sets:3, reps:'15/нога', weight:'10–15 кг',
+        rest:'60 сек', restSec:60,
+        illustration:'glute-kickback', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Корпус трохи нахили вперед</strong>, тримайся за тренажер.'},
+          {type:'tip', text:'<strong>Відводь ногу повільно назад</strong>, у крайній точці затримай на 1–2 секунди.'},
+          {type:'tip', text:'<strong>НЕ вигинай поперек</strong> — якщо хочеться, амплітуда занадто велика.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Чисто ізоляція на сідницю. Робиш повільно — відчуваєш кожен сантиметр.'}
+        ]
+      },
+      {
+        name:'Відведення ноги в тренажері (Hip Abduction)',
+        target:'Середня сіднична (бічна частина)',
+        sets:3, reps:'15', weight:'25–35 кг',
+        rest:'60 сек', restSec:60,
+        illustration:'hip-abduction', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Сядь рівно</strong>, спина притиснута до спинки.'},
+          {type:'tip', text:'<strong>Розводь коліна повільно</strong>, в крайній точці затримка 1 сек.'},
+          {type:'tip', text:'<strong>Корпус трохи нахили вперед</strong> — більше акценту на верхню частину сідниці.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Це секретна зброя для "округлих" сідниць — формує форму збоку. Робиш до палаючого відчуття.'}
+        ]
+      },
+      {
+        name:'Птах-собака (Bird Dog)',
+        target:'Поперек · Сідниці · Стабілізатори',
+        sets:3, reps:'10/сторона', weight:'своя вага',
+        rest:'45 сек', restSec:45,
+        illustration:'bird-dog', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>На 4-х</strong>, спина рівна. Одночасно витягуй ПРОТИЛЕЖНІ руку і ногу.'},
+          {type:'tip', text:'<strong>Не вигинай поперек</strong> — корпус стабільний.'},
+          {type:'tip', text:'<strong>Затримай 2 секунди</strong> у витягнутій позиції.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Це найкраща вправа для зміцнення поперекового відділу. Захищає спину від травм у становій і ягодичному мості.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Коліна на килимку, нульове навантаження. Замінює гіперекстензію.'}
+        ]
+      },
+      {
+        name:'Антиротація на блоці (Pallof Press)',
+        target:'Косі м\'язи · Кор',
+        sets:3, reps:'12/сторона', weight:'10–15 кг',
+        rest:'45 сек', restSec:45,
+        illustration:'pallof-press', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Стань боком до тренажера</strong>, рукоятка в обох руках на грудях.'},
+          {type:'tip', text:'<strong>Витягни руки прямо вперед</strong> — трос намагається повернути тебе, ти не дозволяєш.'},
+          {type:'tip', text:'<strong>Затримай 2 секунди</strong> у витягнутій позиції, поверни до грудей.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Це замість пресу — працює кор у функціональному режимі (як у житті). Робить талію вужчою і захищає поперек.'}
+        ]
+      }
+    ]
+  },
+
+  // ===================== DAY 2: ВЕРХ =====================
+  {
+    id:2, name:'Верх тіла',
+    subtitle:'Груди · Спина · Руки',
+    tag:'DAY 02 · TUESDAY',
+    focus:'Зміна імпульсу — ноги відпочивають, працюємо все вище пояса. Антагоністи в парах.',
+    type:'work', exCount:6, time:'~55', sets:18,
+    exercises:[
+      {
+        name:'Жим в тренажері (груди)',
+        target:'Груди · Передня дельта · Трицепс',
+        sets:3, reps:'10–12', weight:'15–25 кг',
+        rest:'75 сек', restSec:75,
+        illustration:'chest-press', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Спина притиснута</strong> до спинки, ноги стоять впевнено.'},
+          {type:'tip', text:'<strong>Виштовхуй плавно</strong>, лікті не випрямляй до кінця (травмонебезпечно).'},
+          {type:'tip', text:'<strong>Повертай вагу повільно</strong> — 2 секунди.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Перші 6–8 тижнів краще тренажер, ніж гантелі — траєкторія фіксована, плечі менше навантажуються.'}
+        ]
+      },
+      {
+        name:'Тяга верхнього блоку',
+        target:'Найширша · Біцепс · Постава',
+        sets:3, reps:'10–12', weight:'20–30 кг',
+        rest:'75 сек', restSec:75,
+        illustration:'lat-pulldown', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Хват трохи ширше плечей</strong>, корпус трохи відхили назад.'},
+          {type:'tip', text:'<strong>Тягни до верху грудей</strong>, не до підборіддя.'},
+          {type:'tip', text:'<strong>Зведи лопатки</strong> в нижній точці, затримай 1 сек.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Найкраща вправа проти сутулості від телефона/комп\'ютера. Через місяць постава стане королівською.'}
+        ]
+      },
+      {
+        name:'Тяга горизонтального блоку',
+        target:'Середина спини · Задні дельти',
+        sets:3, reps:'12', weight:'20–30 кг',
+        rest:'75 сек', restSec:75,
+        illustration:'seated-row', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Спина пряма</strong>, корпус НЕ розгойдуй.'},
+          {type:'tip', text:'<strong>Тягни ліктями</strong> — руки лише гачки.'},
+          {type:'tip', text:'<strong>Лопатки зводь</strong> в кінцевій точці, затримай.'},
+          {type:'pro', text:'<strong>ПОЄДНАННЯ:</strong> Тяга верхнього блоку (на найширшу) + тяга горизонтального (на середину спини) — повний об\'єм спини за 2 рухи.'}
+        ]
+      },
+      {
+        name:'Жим гантелей сидячи',
+        target:'Плечі · Трицепс',
+        sets:3, reps:'10', weight:'2 × 4–6 кг',
+        rest:'75 сек', restSec:75,
+        illustration:'shoulder-press', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Сядь з опорою на спинку</strong>, гантелі починаються на рівні плечей.'},
+          {type:'tip', text:'<strong>Жим вгору плавно</strong>, лікті не випрямляй повністю.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Красиві плечі візуально звужують талію. Прокачані плечі + тонка талія = силует пісочного годинника.'}
+        ]
+      },
+      {
+        name:'Згинання рук з гантелями (біцепс)',
+        target:'Біцепс',
+        sets:3, reps:'12', weight:'2 × 4–6 кг',
+        rest:'45 сек', restSec:45,
+        illustration:'biceps-curl', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Лікті притиснуті</strong> до тулуба весь час.'},
+          {type:'tip', text:'<strong>Не розгойдуй корпус</strong> — якщо хочеться, гантелі важкі.'},
+          {type:'tip', text:'<strong>Опускай повільно</strong> — це найважливіша частина.'},
+          {type:'pro', text:'<strong>ПОЄДНАННЯ:</strong> Біцепс + трицепс (наступна вправа) — це антагоністи. Поки один працює, другий відпочиває з посиленим кровотоком. Можна навіть робити суперсетом.'}
+        ]
+      },
+      {
+        name:'Розгинання рук на блоці (трицепс)',
+        target:'Трицепс',
+        sets:3, reps:'15', weight:'15–20 кг',
+        rest:'45 сек', restSec:45,
+        illustration:'triceps-pushdown', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Лікті притиснуті</strong> до боків, не виводь вперед.'},
+          {type:'tip', text:'<strong>Тільки передпліччя рухаються</strong> — плече зафіксоване.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Трицепс — 70% обсягу руки. Прибирає "крильця" під рукою у дівчат.'}
+        ]
+      }
+    ]
+  },
+
+  {id:3, name:'Відпочинок', subtitle:'', tag:'DAY 03', type:'rest'},
+
+  // ===================== DAY 4: ФУЛБАДІ — метаболічний =====================
+  {
+    id:4, name:'Фулбоді',
+    subtitle:'Все тіло · Метаболічний',
+    tag:'DAY 04 · THURSDAY',
+    focus:'Працюємо все тіло за одне тренування. Високий пульс, гарне спалювання калорій, легше для відновлення ніж важкий низ.',
+    type:'work', exCount:6, time:'~55', sets:18,
+    exercises:[
+      {
+        name:'Goblet-присід з гантелею',
+        target:'Квадрицепс · Сідничні · Кор',
+        sets:3, reps:'12', weight:'8–12 кг',
+        rest:'75 сек', restSec:75,
+        illustration:'goblet-squat', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Гантелю тримай біля грудей</strong> вертикально, лікті вниз.'},
+          {type:'tip', text:'<strong>Опускайся до 70–80°</strong>, НЕ глибоко (для збереження колін).'},
+          {type:'tip', text:'<strong>Коліна йдуть в напрямку носків</strong>, ваги на п\'ятах.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Goblet-присід безпечніший за штангу. Гантеля на грудях тримає корпус вертикально — менше навантаження на коліно. Контролюй глибину.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Якщо коліна болять навіть тут — роби напівприсід (50–60°). Краще менша амплітуда регулярно, ніж біль і пауза.'}
+        ]
+      },
+      {
+        name:'Жим гантелей лежачи',
+        target:'Груди · Плечі · Трицепс',
+        sets:3, reps:'10–12', weight:'2 × 6–8 кг',
+        rest:'75 сек', restSec:75,
+        illustration:'db-bench', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Лежачи на лавці</strong>, ступні впевнено на підлозі.'},
+          {type:'tip', text:'<strong>Гантелі опускай до рівня грудей</strong>, лікті під 45°.'},
+          {type:'tip', text:'<strong>На жимі вгору</strong> гантелі сходяться, не б\'ються.'},
+          {type:'pro', text:'<strong>ПОЄДНАННЯ:</strong> Goblet-присід (низ) → жим (верх) — серце працює сильніше, бо кров перерозподіляється між частинами тіла. Це і є метаболічний ефект фулбаді.'}
+        ]
+      },
+      {
+        name:'Тяга горизонтального блоку',
+        target:'Спина · Постава',
+        sets:3, reps:'12', weight:'20–30 кг',
+        rest:'60 сек', restSec:60,
+        illustration:'seated-row', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Тягни ліктями до пояса</strong>, лопатки зводь.'},
+          {type:'tip', text:'<strong>Корпус нерухомий</strong>, не розгойдуйся.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Поєднання жим (груди вперед) + тяга (спина назад) у фулбаді — ідеальне для пози. Груди і спина працюють як партнери.'}
+        ]
+      },
+      {
+        name:'Ягодичний міст у тренажері (легкий)',
+        target:'Сідничні · Задня поверхня',
+        sets:3, reps:'15', weight:'20–30 кг',
+        rest:'60 сек', restSec:60,
+        illustration:'hip-thrust-machine', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Це другий ягодичний міст за тиждень</strong> — після понеділка. Бери вагу легше на 25%.'},
+          {type:'tip', text:'<strong>Фокус на ВІДЧУТТІ м\'яза</strong>, не на вазі. Стискай сідниці в верхній точці.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Подвійне навантаження сідниць за тиждень (Пн + Чт) — це наука підтверджує як оптимальну частоту для росту м\'язів. У понеділок важко, в четвер легше — для відновлення.'}
+        ]
+      },
+      {
+        name:'Махи гантелями в сторони (плечі)',
+        target:'Середня дельта',
+        sets:3, reps:'12–15', weight:'2 × 2–3 кг',
+        rest:'45 сек', restSec:45,
+        illustration:'lateral-raise', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Лікті трохи зігнуті</strong>, рух з плеча.'},
+          {type:'tip', text:'<strong>Підіймай до рівня плечей</strong>, не вище.'},
+          {type:'tip', text:'<strong>Долоні дивляться вниз</strong>.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Тут вага НЕ вирішує. Краще 2 кг чисто, ніж 4 кг ривками.'}
+        ]
+      },
+      {
+        name:'Мертвий жук (Dead Bug)',
+        target:'Кор · Стабілізатори · Поперек',
+        sets:3, reps:'10/сторона', weight:'своя вага',
+        rest:'45 сек', restSec:45,
+        illustration:'dead-bug', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Лежи на спині</strong>, поперек ПРИТИСНУТИЙ до підлоги весь рух.'},
+          {type:'tip', text:'<strong>Опускай протилежні руку і ногу</strong> повільно — не торкаються підлоги.'},
+          {type:'tip', text:'<strong>Поверни в стартову позицію</strong> повільно. Повтори з іншою парою.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Замість звичайного пресу — мертвий жук вчить тримати кор СТАБІЛЬНИМ (як у житті при перенесенні сумок). Захищає поперек.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Лежачи, нульове навантаження. Безпечно при будь-яких проблемах.'}
+        ]
+      }
+    ]
+  },
+
+  // ===================== DAY 5: НИЗ — задня поверхня + квад =====================
+  {
+    id:5, name:'Низ · Задня поверхня',
+    subtitle:'Інший акцент',
+    tag:'DAY 05 · FRIDAY',
+    focus:'Другий день низу — інший фокус, ніж у понеділок. Працюємо задню поверхню стегна і квадрицепс через тазостегнові рухи.',
+    type:'work', exCount:6, time:'~55', sets:18,
+    exercises:[
+      {
+        name:'Румунська тяга з гантелями',
+        target:'Задня поверхня стегна · Сідничні',
+        sets:4, reps:'10–12', weight:'2 × 8–12 кг',
+        rest:'90 сек', restSec:90,
+        illustration:'rdl', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Ноги майже прямі</strong> (легке згинання в колінах ~10°), коліна НЕ рухаються весь підхід.'},
+          {type:'tip', text:'<strong>Таз йде назад</strong>, як ніби закриваєш двері попою. Спина пряма.'},
+          {type:'tip', text:'<strong>Гантелі ковзають по стегнах</strong> вниз, опускайся до середини гомілки.'},
+          {type:'pro', text:'<strong>ВІДЧУТТЯ:</strong> Має палити задня поверхня стегна. Якщо болить поперек — спина круглиться, зменш вагу.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Це ТАЗОСТЕГНОВИЙ рух, не колінний — найбезпечніша вправа для задньої поверхні. Замінює згинання ніг лежачи (яке тобі болить).'}
+        ]
+      },
+      {
+        name:'Goblet-присід з гантелею',
+        target:'Квадрицепс · Сідничні',
+        sets:3, reps:'12', weight:'8–12 кг',
+        rest:'75 сек', restSec:75,
+        illustration:'goblet-squat', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Гантелю до грудей</strong>, корпус максимально вертикально.'},
+          {type:'tip', text:'<strong>Глибина 70–80°</strong>, НЕ глибше.'},
+          {type:'tip', text:'<strong>Ваги на п\'ятах</strong>, коліна над носками.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Goblet безпечніший за класичний присід — корпус вертикальніше, менше тиску на колінну чашечку.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Якщо в коліні дискомфорт — зменш амплітуду до 50–60°. Краще менша амплітуда регулярно, ніж біль.'}
+        ]
+      },
+      {
+        name:'Ягодичний міст на одній нозі',
+        target:'Сідничні · Стабілізатори',
+        sets:3, reps:'10/нога', weight:'своя вага або +2.5 кг',
+        rest:'60 сек', restSec:60,
+        illustration:'single-leg-hip-thrust', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Плечі на лавці</strong>, одна ступня на підлозі, інша — пряма вгору.'},
+          {type:'tip', text:'<strong>Підіймай таз</strong> силою однієї сідниці. У верхній точці затримка.'},
+          {type:'tip', text:'<strong>Стегна паралельно</strong> підлозі — НЕ заводи опорну сторону вперед.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Працює асиметрію (зазвичай одна сідниця сильніша за іншу). Це причина "не симетричної" попи у деяких людей. Виправляє за 6–8 тижнів.'}
+        ]
+      },
+      {
+        name:'Cable Pull-Through (тяга між ногами)',
+        target:'Сідничні · Задня поверхня (без поперекового навантаження)',
+        sets:3, reps:'12', weight:'15–25 кг',
+        rest:'60 сек', restSec:60,
+        illustration:'pull-through', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Стань спиною до тренажера</strong>, нижній блок, мотузка між ногами.'},
+          {type:'tip', text:'<strong>Тазостегновий рух — згинаєш в стегнах</strong>, не в попереку. Спина пряма.'},
+          {type:'tip', text:'<strong>Випрямляєш стегна</strong> — стискаєш сідниці на верху.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Це безпечна заміна гіперекстензії. Той самий рух тазостегнового шарніра, але без навантаження на хребет.'},
+          {type:'knee-note', text:'<strong>ДЛЯ КОЛІН:</strong> Коліна стабільні, рух виключно тазостегновий. Ідеально.'}
+        ]
+      },
+      {
+        name:'Відведення в тренажері (Hip Abduction)',
+        target:'Середня сіднична (бічна частина)',
+        sets:3, reps:'15', weight:'25–35 кг',
+        rest:'45 сек', restSec:45,
+        illustration:'hip-abduction', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Сядь рівно</strong>, спина притиснута. Тримайся за поручні.'},
+          {type:'tip', text:'<strong>Розводь повільно</strong>, у крайній точці затримка 1 сек.'},
+          {type:'pro', text:'<strong>ПОЄДНАННЯ:</strong> Pull-Through (задня поверхня сідниці) + Hip Abduction (бічна частина) — повний об\'єм сідниці з 2 кутів.'}
+        ]
+      },
+      {
+        name:'Антиротація на блоці (Pallof Press)',
+        target:'Косі м\'язи · Кор',
+        sets:3, reps:'12/сторона', weight:'10–15 кг',
+        rest:'45 сек', restSec:45,
+        illustration:'pallof-press', kneeSafe:true,
+        tips:[
+          {type:'tip', text:'<strong>Стань боком до тренажера</strong>, рукоятка біля грудей.'},
+          {type:'tip', text:'<strong>Витягни руки прямо вперед</strong> — трос тягне в бік, ти тримаєш корпус прямо.'},
+          {type:'tip', text:'<strong>Затримай 2 секунди</strong>, поверни.'},
+          {type:'pro', text:'<strong>ФІШКА:</strong> Це не "звичайний прес". Це функціональний кор — той, який працює в реальному житті. Робить талію вужче без скручувань.'}
+        ]
+      }
+    ]
+  },
+
+  {id:6, name:'Відпочинок', subtitle:'', tag:'DAY 06', type:'rest'},
+  {id:7, name:'Відпочинок', subtitle:'', tag:'DAY 07', type:'rest'}
+];
+
+// Calculate metadata for cards
+DAYS.forEach(d => {
+  if (d.type === 'work') {
+    d.sets = d.exercises.reduce((sum,e) => sum + (typeof e.sets === 'number' ? e.sets : 1), 0);
+  }
+});
+
+// ============================================================
+// STATE
+// ============================================================
+const STORAGE_KEY = 'my_workout_v1';
+function loadState(){
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch(e){ return {}; }
+}
+function saveState(s){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+  catch(e){}
+}
+let state = loadState();
+state.completed = state.completed || {};
+state.dayDone = state.dayDone || {};
+state.totalSessions = state.totalSessions || 0;
+state.lastDay = state.lastDay || null;
+
+// ============================================================
+// HOME RENDER
+// ============================================================
+function renderHome(){
+  const list = document.getElementById('dayList');
+  list.innerHTML = '';
+
+  const dow = ((new Date().getDay() + 6) % 7) + 1;
+  const todayDay = DAYS.find(d => d.id === dow) || DAYS[0];
+
+  if (todayDay.type === 'work') {
+    document.getElementById('todayTitle').innerHTML = todayDay.name;
+    document.getElementById('todaySub').textContent = `Сьогодні ${todayDay.tag} · ${todayDay.exCount} вправ · ${todayDay.time} хв`;
+  } else {
+    document.getElementById('todayTitle').innerHTML = '<em>Відпочинок</em>';
+    document.getElementById('todaySub').textContent = 'Сьогодні відновлюйся. Завтра — нова сила.';
+  }
+
+  // stats
+  const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - 6);
+  let weekCount = 0;
+  Object.keys(state.dayDone).forEach(k => {
+    const dateStr = k.split('_')[0];
+    const d = new Date(dateStr);
+    if (d >= weekStart) weekCount++;
+  });
+  document.getElementById('statWeek').textContent = `${weekCount}/4`;
+  document.getElementById('statTotal').textContent = state.totalSessions;
+  let streak = 0;
+  for (let i = 0; i < 30; i++) {
+    const checkDate = new Date(); checkDate.setDate(checkDate.getDate() - i);
+    const ds = checkDate.toISOString().slice(0,10);
+    const hasSession = Object.keys(state.dayDone).some(k => k.startsWith(ds + '_'));
+    if (hasSession) streak++;
+    else if (i > 0) break;
+  }
+  document.getElementById('statStreak').textContent = streak;
+
+  DAYS.forEach(d => {
+    const card = document.createElement('button');
+    card.className = `day-card ${d.type === 'rest' ? 'rest' : 'work'}`;
+    if (d.type === 'work') {
+      const completedCount = state.completed[d.id] ? Object.values(state.completed[d.id]).filter(Boolean).length : 0;
+      const total = d.exercises.length;
+      const isDone = completedCount === total;
+      if (isDone) card.classList.add('done');
+      const pct = total > 0 ? Math.round(completedCount/total*100) : 0;
+      card.innerHTML = `
+        <div class="day-num">${d.id}</div>
+        <div class="day-info">
+          <div class="day-name">${d.name}${d.isCardio ? ' 🔥' : ''}</div>
+          <div class="day-desc">${d.subtitle}</div>
+          <div class="day-meta">
+            <span><strong>${d.exCount}</strong> вправ</span>
+            <span><strong>${d.time}</strong> хв</span>
+            <span><strong>${d.sets}</strong> ${d.isCardio ? 'раундів' : 'підходів'}</span>
+          </div>
+          <div class="progress-row">
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="progress-text">${completedCount}/${total}</div>
+          </div>
+        </div>
+        <div class="day-arrow">›</div>`;
+      card.onclick = () => openDay(d.id);
+    } else {
+      card.innerHTML = `
+        <div class="day-num">${d.id}</div>
+        <div class="day-info">
+          <div class="day-name">${d.name}</div>
+          <div class="day-desc">Відновлення · сон 8 годин</div>
+        </div>`;
+      card.onclick = () => openDay(d.id);
+    }
+    list.appendChild(card);
+  });
+}
+
+// ============================================================
+// DAY RENDER
+// ============================================================
+let currentDay = null;
+function openDay(dayId){
+  const d = DAYS.find(x => x.id === dayId);
+  if (!d) return;
+  currentDay = d;
+  state.lastDay = dayId; saveState(state);
+
+  document.getElementById('screen-home').style.display = 'none';
+  document.getElementById('screen-day').classList.add('active');
+  document.getElementById('resetBtn').style.display = d.type === 'work' ? 'block' : 'none';
+
+  document.getElementById('dayTag').textContent = d.tag;
+  document.getElementById('dayTitle').innerHTML = d.name + (d.subtitle ? ` <em>${d.subtitle}</em>` : '');
+  document.getElementById('dayFocus').textContent = d.focus || '';
+
+  const list = document.getElementById('exercisesList');
+  list.innerHTML = '';
+
+  if (d.type === 'rest') {
+    document.querySelector('.day-progress').style.display = 'none';
+    document.querySelector('.day-stats').style.display = 'none';
+    document.querySelector('.day-done').style.display = 'none';
+    list.innerHTML = `
+      <div class="rest-screen">
+        <div class="icon">🌿</div>
+        <h2>Відпочинок</h2>
+        <p>М'язи ростуть НЕ в залі, а під час відновлення. Сьогодні твоя робота — поспати, поїсти і набратись сил.</p>
+        <div class="rest-tips">
+          <h3>Як провести день</h3>
+          <ul>
+            <li>Сон 7–9 годин — головний пріоритет</li>
+            <li>Прогулянка 30–60 хв на свіжому повітрі</li>
+            <li>Достатньо білка: ~90–100 г на день</li>
+            <li>Легка розтяжка або йога</li>
+            <li>Багато води — мінімум 1.5 літра</li>
+            <li>Уникай інтенсивного кардіо і важких тренувань</li>
+          </ul>
+        </div>
+      </div>`;
+    return;
+  }
+
+  document.querySelector('.day-progress').style.display = 'flex';
+  document.querySelector('.day-stats').style.display = 'flex';
+  document.querySelector('.day-done').style.display = 'block';
+
+  const stats = document.getElementById('dayStatsMeta');
+  stats.innerHTML = `
+    <div class="day-stat"><div class="v">${d.exCount}</div><div class="l">Вправ</div></div>
+    <div class="day-stat"><div class="v">${d.time}'</div><div class="l">Час</div></div>
+    <div class="day-stat"><div class="v">${d.sets}</div><div class="l">${d.isCardio ? 'Раундів' : 'Підходів'}</div></div>`;
+
+  // Cardio day intro
+  if (d.intro) {
+    const introEl = document.createElement('div');
+    introEl.className = 'cardio-intro';
+    introEl.innerHTML = `
+      <div class="cardio-intro-icon">🔥</div>
+      <div>
+        <div class="cardio-intro-title">Формат</div>
+        <div class="cardio-intro-text">${d.intro}</div>
+      </div>`;
+    list.appendChild(introEl);
+  }
+
+  const completed = state.completed[d.id] || {};
+
+  d.exercises.forEach((ex, idx) => {
+    const illust = ILLUSTRATIONS[ex.illustration] || '<svg viewBox="0 0 300 220"></svg>';
+    const isChecked = !!completed[idx];
+    const card = document.createElement('div');
+    card.className = `exercise${isChecked ? ' completed' : ''}`;
+    card.innerHTML = `
+      <div class="ex-illustration">
+        <div class="ex-num">${idx+1}</div>
+        ${ex.kneeSafe ? '<div class="knee-safe-badge">✓ безпечно для колін</div>' : ''}
+        <div class="ex-check ${isChecked ? 'checked' : ''}" data-ex-idx="${idx}">${isChecked ? '✓' : ''}</div>
+        ${illust}
+        <div class="anatomy-label">${ex.target}</div>
+      </div>
+      <div class="ex-body">
+        <h3 class="ex-name">${ex.name}</h3>
+        <div class="ex-target">${ex.target}</div>
+        <div class="params">
+          <div class="param"><div class="pl">Підходи</div><div class="pv">${ex.sets}</div></div>
+          <div class="param"><div class="pl">Повторення</div><div class="pv">${ex.reps}</div></div>
+          <div class="param"><div class="pl">Вага</div><div class="pv">${ex.weight}</div></div>
+        </div>
+        ${ex.restSec > 0 ? `
+        <button class="rest-bar" data-rest-sec="${ex.restSec}">
+          <span class="icon">⏱</span>
+          <span class="lbl">Відпочинок</span>
+          <span class="val">${ex.rest}</span>
+          <span class="play-icon">▶ Старт</span>
+        </button>` : ''}
+        <button class="tips-toggle" data-toggle-tips="${idx}">
+          <span>Техніка та фішки</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="tips" id="tips-${idx}">
+          <div class="tips-section-title">Як виконувати</div>
+          ${ex.tips.map(t => `<div class="${t.type}">${t.text}</div>`).join('')}
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('.ex-check').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const idx = +btn.dataset.exIdx;
+      toggleExercise(d.id, idx);
+    };
+  });
+  list.querySelectorAll('[data-toggle-tips]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.dataset.toggleTips;
+      const tipsEl = document.getElementById(`tips-${idx}`);
+      tipsEl.classList.toggle('open');
+      btn.classList.toggle('open');
+    };
+  });
+  list.querySelectorAll('[data-rest-sec]').forEach(btn => {
+    btn.onclick = () => openTimer(+btn.dataset.restSec);
+  });
+
+  // Bonus finisher block
+  if (d.bonusFinisher) {
+    const bf = d.bonusFinisher;
+    const bonusEl = document.createElement('div');
+    bonusEl.className = 'bonus-finisher';
+    bonusEl.innerHTML = `
+      <div class="bonus-header">
+        <span class="bonus-badge">★ Бонус</span>
+      </div>
+      <div class="bonus-title">${bf.name}</div>
+      <div class="bonus-desc">${bf.desc}</div>
+      <div class="bonus-ex-list">
+        ${bf.exercises.map(ex => `
+          <div class="bonus-ex">
+            <div class="bonus-ex-img">${ILLUSTRATIONS[ex.illustration] || ''}</div>
+            <div class="bonus-ex-body">
+              <div class="bonus-ex-name">${ex.name}</div>
+              <div class="bonus-ex-meta">
+                <span><strong>${ex.sets}</strong> підх.</span>
+                <span><strong>${ex.reps}</strong></span>
+                <span>відпочинок <strong>${ex.rest}</strong></span>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+    list.appendChild(bonusEl);
+  }
+
+  updateProgress();
+  updateDoneButton();
+  window.scrollTo(0,0);
+}
+
+function toggleExercise(dayId, idx){
+  state.completed[dayId] = state.completed[dayId] || {};
+  state.completed[dayId][idx] = !state.completed[dayId][idx];
+  saveState(state);
+  const card = document.querySelectorAll('.exercise')[idx];
+  const check = card.querySelector('.ex-check');
+  if (state.completed[dayId][idx]) {
+    card.classList.add('completed');
+    check.classList.add('checked');
+    check.textContent = '✓';
+  } else {
+    card.classList.remove('completed');
+    check.classList.remove('checked');
+    check.textContent = '';
+  }
+  updateProgress();
+  updateDoneButton();
+}
+
+function updateProgress(){
+  if (!currentDay || currentDay.type === 'rest') return;
+  const completed = state.completed[currentDay.id] || {};
+  const total = currentDay.exercises.length;
+  const done = Object.values(completed).filter(Boolean).length;
+  document.getElementById('dayProgressFill').style.width = `${total ? done/total*100 : 0}%`;
+  document.getElementById('dayProgressText').textContent = `${done}/${total}`;
+}
+
+function updateDoneButton(){
+  if (!currentDay || currentDay.type === 'rest') return;
+  const today = new Date().toISOString().slice(0,10);
+  const key = `${today}_${currentDay.id}`;
+  const isDone = !!state.dayDone[key];
+  const btn = document.getElementById('doneBtn');
+  if (isDone) {
+    btn.textContent = '✓ Тренування завершено';
+    btn.classList.add('completed');
+  } else {
+    btn.textContent = 'Завершити тренування';
+    btn.classList.remove('completed');
+  }
+}
+
+document.getElementById('doneBtn').onclick = () => {
+  if (!currentDay) return;
+  const today = new Date().toISOString().slice(0,10);
+  const key = `${today}_${currentDay.id}`;
+  if (state.dayDone[key]) return;
+  state.dayDone[key] = true;
+  state.totalSessions = (state.totalSessions || 0) + 1;
+  saveState(state);
+  updateDoneButton();
+  const btn = document.getElementById('doneBtn');
+  btn.style.transform = 'scale(1.05)';
+  setTimeout(()=> btn.style.transform = '', 200);
+};
+
+document.getElementById('resetBtn').onclick = () => {
+  if (!currentDay) return;
+  if (!confirm('Скинути прогрес цього дня?')) return;
+  state.completed[currentDay.id] = {};
+  saveState(state);
+  openDay(currentDay.id);
+};
+
+document.querySelector('.top-title').style.cursor = 'pointer';
+document.querySelector('.top-title').onclick = goHome;
+
+function goHome(){
+  document.getElementById('screen-day').classList.remove('active');
+  document.getElementById('screen-home').style.display = 'block';
+  document.getElementById('resetBtn').style.display = 'none';
+  currentDay = null;
+  renderHome();
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+let timerInterval = null;
+let timerSeconds = 90;
+let timerOriginal = 90;
+let timerRunning = false;
+
+const overlay = document.getElementById('timerOverlay');
+const display = document.getElementById('timerDisplay');
+const startBtn = document.getElementById('timerStartBtn');
+const closeBtn = document.getElementById('timerCloseBtn');
+const presets = document.querySelectorAll('.timer-preset');
+
+function formatTime(s){
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return `${m}:${r.toString().padStart(2,'0')}`;
+}
+
+function updateTimerDisplay(){
+  display.textContent = formatTime(timerSeconds);
+  const pct = ((timerOriginal - timerSeconds) / timerOriginal) * 100;
+  document.querySelector('.timer-circle').style.setProperty('--p', `${pct}%`);
+}
+
+function openTimer(sec){
+  timerSeconds = sec;
+  timerOriginal = sec;
+  timerRunning = false;
+  startBtn.textContent = 'Старт';
+  presets.forEach(p => p.classList.toggle('active', +p.dataset.sec === sec));
+  updateTimerDisplay();
+  overlay.classList.add('active');
+}
+
+function closeTimer(){
+  overlay.classList.remove('active');
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  timerRunning = false;
+}
+
+closeBtn.onclick = closeTimer;
+startBtn.onclick = () => {
+  if (timerRunning) {
+    clearInterval(timerInterval); timerInterval = null;
+    timerRunning = false;
+    startBtn.textContent = 'Продовжити';
+  } else {
+    if (timerSeconds <= 0) timerSeconds = timerOriginal;
+    timerRunning = true;
+    startBtn.textContent = 'Пауза';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval); timerInterval = null;
+        timerRunning = false;
+        startBtn.textContent = 'Старт';
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.connect(g); g.connect(ctx.destination);
+          o.frequency.value = 880; o.type = 'sine';
+          g.gain.setValueAtTime(0.3, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+          o.start(); o.stop(ctx.currentTime + 0.5);
+        } catch(e){}
+        if (navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
+      }
+    }, 1000);
+  }
+};
+presets.forEach(p => {
+  p.onclick = () => {
+    const sec = +p.dataset.sec;
+    timerSeconds = sec;
+    timerOriginal = sec;
+    presets.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    timerRunning = false;
+    startBtn.textContent = 'Старт';
+    updateTimerDisplay();
+  };
+});
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) closeTimer();
+});
+
+renderHome();
+</script>
+</body>
+</html>
